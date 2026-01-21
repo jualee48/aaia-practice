@@ -1,0 +1,3838 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AAIA 시험 모의고사 - 182문항</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', 'Malgun Gothic', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 { font-size: 2em; margin-bottom: 10px; }
+        .header .subtitle { opacity: 0.9; font-size: 1.1em; }
+        .progress-bar {
+            background: rgba(255,255,255,0.2);
+            height: 8px;
+            border-radius: 10px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            background: white;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+            border-radius: 10px;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            padding: 20px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .stat-label {
+            color: #6c757d;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        .content {
+            padding: 30px;
+        }
+        .question-card {
+            background: #f8f9ff;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        .question-card.answered {
+            border-color: #667eea;
+            background: #fff;
+        }
+        .question-card.correct {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+        .question-card.wrong {
+            border-color: #dc3545;
+            background: #f8d7da;
+        }
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #dee2e6;
+        }
+        .question-number {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .question-status {
+            font-size: 1.5em;
+        }
+        .question-text {
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        .lang-toggle {
+            display: inline-flex;
+            background: #e9ecef;
+            border-radius: 20px;
+            padding: 3px;
+            margin-bottom: 15px;
+        }
+        .lang-btn {
+            padding: 8px 20px;
+            border: none;
+            background: transparent;
+            border-radius: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        .lang-btn.active {
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            color: #667eea;
+        }
+        .choices {
+            display: grid;
+            gap: 12px;
+        }
+        .choice-btn {
+            padding: 15px 20px;
+            border: 2px solid #dee2e6;
+            background: white;
+            border-radius: 10px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1em;
+        }
+        .choice-btn:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+            transform: translateX(5px);
+        }
+        .choice-btn.selected {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+        .choice-btn.correct {
+            border-color: #28a745;
+            background: #28a745;
+            color: white;
+        }
+        .choice-btn.wrong {
+            border-color: #dc3545;
+            background: #dc3545;
+            color: white;
+        }
+        .choice-btn.disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+        .action-buttons {
+            position: sticky;
+            bottom: 0;
+            background: white;
+            padding: 20px;
+            border-top: 2px solid #e9ecef;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+        }
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .btn-success {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+        }
+        .btn-warning {
+            background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+            color: white;
+        }
+        .btn-danger {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+        }
+        .result-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .result-modal.show {
+            display: flex;
+        }
+        .result-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 600px;
+            text-align: center;
+            animation: slideUp 0.5s;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .result-score {
+            font-size: 4em;
+            font-weight: bold;
+            color: #667eea;
+            margin: 20px 0;
+        }
+        .result-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .result-item {
+            padding: 20px;
+            border-radius: 10px;
+            background: #f8f9fa;
+        }
+        .result-item-value {
+            font-size: 2em;
+            font-weight: bold;
+        }
+        .result-item-label {
+            color: #6c757d;
+            margin-top: 5px;
+        }
+        .intro-screen {
+            text-align: center;
+            padding: 60px 40px;
+        }
+        .intro-screen h2 {
+            font-size: 2.5em;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        .intro-screen p {
+            font-size: 1.2em;
+            color: #6c757d;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        .intro-screen .highlight {
+            background: #fff8e1;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 AAIA 시험 모의고사</h1>
+            <div class="subtitle">AI 감사 인증 시험 - 182문항</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number" id="totalQuestions">182</div>
+                <div class="stat-label">전체 문제</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="answeredCount">0</div>
+                <div class="stat-label">답변 완료</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="currentQuestion">-</div>
+                <div class="stat-label">현재 문제</div>
+            </div>
+        </div>
+        
+        <div class="content" id="content">
+            <div class="intro-screen">
+                <h2>시험을 시작하겠습니까?</h2>
+                <p>📝 총 182개의 문제가 준비되어 있습니다.</p>
+                <p>✅ 각 문제의 정답을 선택하고 최종 채점 버튼을 눌러주세요.</p>
+                <p>🔄 틀린 문제만 다시 풀 수 있습니다.</p>
+                <div class="highlight">
+                    <p><strong>💡 팁:</strong></p>
+                    <p>언어 전환 버튼으로 영어/한글을 바꿀 수 있습니다.</p>
+                    <p>답변 후에는 수정 가능합니다.</p>
+                </div>
+                <button class="btn btn-primary" onclick="startExam()">시험 시작하기</button>
+            </div>
+        </div>
+        
+        <div class="action-buttons" id="actionButtons" style="display: none;">
+            <button class="btn btn-success" onclick="submitExam()">📊 최종 채점하기</button>
+            <button class="btn btn-warning" onclick="resetExam()">🔄 처음부터 다시</button>
+        </div>
+    </div>
+    
+    <div class="result-modal" id="resultModal">
+        <div class="result-content">
+            <h2>📊 채점 결과</h2>
+            <div class="result-score" id="resultScore">0%</div>
+            <div class="result-details">
+                <div class="result-item">
+                    <div class="result-item-value" style="color: #28a745;" id="correctCount">0</div>
+                    <div class="result-item-label">정답</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-item-value" style="color: #dc3545;" id="wrongCount">0</div>
+                    <div class="result-item-label">오답</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-item-value" style="color: #6c757d;" id="skippedCount">0</div>
+                    <div class="result-item-label">미답</div>
+                </div>
+            </div>
+            <div style="margin-top: 30px;">
+                <button class="btn btn-danger" onclick="retryWrongAnswers()">❌ 틀린 문제만 다시 풀기</button>
+                <button class="btn btn-warning" onclick="closeResultModal()">닫기</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questionsData = [
+  {
+    "id": 1,
+    "eng_q": "Which of the following insider threats involving the use of AI would present the GREATEST risk?",
+    "eng_choices": [
+      "A. Leaking of system hyperparameters",
+      "B. Launching social engineering attacks",
+      "C. Destroying system backups",
+      "D. Exfiltrating sensitive data"
+    ],
+    "kor_q": "AI 사용과 관련된 내부자 위협 중 가장 큰 위험을 초래하는 것은 다음 중 무엇입니까?",
+    "kor_choices": [
+      "A. 시스템 하이퍼파라미터 유출",
+      "B. 소셜 엔지니어링 공격 시작",
+      "C. 시스템 백업 파괴",
+      "D. 민감한 데이터 반출"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 2,
+    "eng_q": "Which of the following is MOST important to have in place when initially populating data into a data frame for an AI model?",
+    "eng_choices": [
+      "A. The box charts, histograms, scatterplots, and Venn diagrams that identify correlations and outliers",
+      "B. The code for separating data into training and testing data sets",
+      "C. An analysis of exploratory data that checks for incorrect data types, null values, and duplicate entries",
+      "D. An approved risk assessment for including, excluding, or subsequently dropping data attributes from the"
+    ],
+    "kor_q": "AI 모델을 위한 데이터 프레임에 초기 데이터를 채울 때 갖추어야 할 가장 중요한 것은 다음 중 무엇인가?",
+    "kor_choices": [
+      "A. 상관관계와 이상치(outliers)를 식별하는 박스 차트, 히스토그램, 산점도 및 벤 다이어그램",
+      "B. 훈련 및 테스트 데이터 세트로 데이터를 분리하는 코드",
+      "C. 잘못된 데이터 유형, 널(null) 값 및 중복 항목을 확인하는 탐색적 데이터 분석",
+      "D. 모델에 데이터 속성을 포함, 제외 또는 나중에 삭제하기 위한 승인된 위험 평가"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 3,
+    "eng_q": "Which of the following BEST ensures representativeness in AI systems when assessing training data periodically?",
+    "eng_choices": [
+      "A. Training data is manually reviewed for bias.",
+      "B. Data validation processes are automated and consistently performed.",
+      "C. Training data remains relevant and reflects evolving real-world conditions.",
+      "D. Synthetic data is used to train the AI systems."
+    ],
+    "kor_q": "AI 시스템에서 훈련 데이터를 주기적으로 평가할 때 **대표성(representativeness)**을 가장 잘 보장하는 것은 다음 중 무엇인가?",
+    "kor_choices": [
+      "A. 편향성을 위해 훈련 데이터를 수동으로 검토한다.",
+      "B. 데이터 유효성 검사 프로세스가 자동화되고 일관되게 수행된다.",
+      "C. 훈련 데이터가 관련성을 유지하고 변화하는 실제 조건(real-world conditions)을 반영한다.",
+      "D. AI 시스템을 훈련하는 데 합성 데이터(synthetic data)가 사용된다."
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 4,
+    "eng_q": "Which of the following is MOST important for an IS auditor to consider when collecting data for analysis by AI tools?",
+    "eng_choices": [
+      "A. Data classification categories",
+      "B. Location of and access restrictions to the data",
+      "C. Data format and syntax requirements",
+      "D. Model weights used for AI training"
+    ],
+    "kor_q": "IS 감사인이 AI 도구로 분석하기 위해 데이터를 수집할 때 가장 중요하게 고려해야 할 사항은 다음 중 무엇입니까?",
+    "kor_choices": [
+      "A. 데이터 분류 범주",
+      "B. 데이터의 위치와 접근 제한",
+      "C. 데이터 형식 및 구문 요구 사항",
+      "D. AI 학습에 사용된 모델 가중치"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 5,
+    "eng_q": "Which of the following is the BEST way to mitigate data poisoning in an AI model?",
+    "eng_choices": [
+      "A. Rely on external third-party model providers.",
+      "B. Increase training data set size.",
+      "C. Implement robust data validation protocols.",
+      "D. Use simpler algorithms to improve explainability."
+    ],
+    "kor_q": "AI 모델에서 데이터 중독(data poisoning)을 완화하는 가장 좋은 방법은 다음 중 무엇입니까?",
+    "kor_choices": [
+      "A. 외부 제3자 모델 제공업체에 의존",
+      "B. 학습 데이터 세트 크기 증가",
+      "C. 강력한 데이터 유효성 검사 프로토콜 구현",
+      "D. 설명 가능성 향상을 위해 더 간단한 알고리즘 사용"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 6,
+    "eng_q": "Which of the following would provide the BEST evidence to an IS auditor that an AI model's outputs are effectively controlled for bias?",
+    "eng_choices": [
+      "A. Accuracy ranges for various demographic groups are similar.",
+      "B. The organization's AI policies include a clear definition of fairness.",
+      "C. Model training is restricted to data containing real-world human decisions.",
+      "D. Technical details of model development processes are transparent."
+    ],
+    "kor_q": "다음 중 AI 모델의 출력 결과가 편향성 통제를 효과적으로 받고 있다는 것을 IS 감사인에게 증명하는 가장 좋은 증거는 무엇인가?",
+    "kor_choices": [
+      "A. 다양한 인구통계 그룹에 대한 정확도 범위가 유사하다.",
+      "B. 조직의 AI 정책에 공정성(fairness)에 대한 명확한 정의가 포함되어 있다.",
+      "C. 모델 학습이 실제 인간의 의사 결정을 포함하는 데이터로 제한된다.",
+      "D. 모델 개발 프로세스의 기술적 세부 사항이 투명하다."
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 7,
+    "eng_q": "Which use case for an AI model to be used by a food delivery service would pose ethical risk to the organization?",
+    "eng_choices": [
+      "A. Correlating time, cost, delivery distance, and customer satisfaction metrics to issue coupons to customers",
+      "B. Basing driver retention and termination decisions on the number of delivered orders per total hours worked",
+      "C. Comparing total food preparation and delivery time to an industry benchmark to set key performance and",
+      "D. Using customer service metrics for service speed and food quality to predict customer retention and"
+    ],
+    "kor_q": "음식 배달 서비스에 사용될 AI 모델의 사용 사례 중 조직에 윤리적 위험(ethical risk)을 초래하는 것은 다음 중 무엇인가?",
+    "kor_choices": [
+      "A. 시간, 비용, 배달 거리, 고객 만족도 지표를 상호 연관시켜 기준 미달 서비스를 받은 고객에게 쿠폰을",
+      "B. 총 근무 시간당 배달 완료 주문 건수를 업계 벤치마크와 비교하여 운전자 유지 및 해고 결정을 내리는 것",
+      "C. 총 음식 준비 및 배달 시간을 업계 벤치마크와 비교하여 개별 식당에 대한 주요 성과 및 위험 지표를",
+      "D. 서비스 속도 및 음식 품질에 대한 고객 서비스 지표를 사용하여 고객 유지율을 예측하고 수익을 예상하는"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 8,
+    "eng_q": "Which of the following presents the MOST significant barrier to generative AI model explainability?",
+    "eng_choices": [
+      "A. Bias within data sets used for model training",
+      "B. Rapid evolution of algorithm capabilities",
+      "C. Lack of alignment between stakeholder groups",
+      "D. Insufficient staff experience with generative AI tools"
+    ],
+    "kor_q": "생성형 AI 모델의 설명 가능성(explainability)에 대한 가장 중요한 장벽은 다음 중 무엇입니까?",
+    "kor_choices": [
+      "A. 모델 학습에 사용된 데이터 세트 내의 편향성",
+      "B. 알고리즘 기능의 빠른 진화",
+      "C. 이해관계자 그룹 간의 불일치",
+      "D. 생성형 AI 도구에 대한 직원 경험 부족"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 9,
+    "eng_q": "Which of the following strategies used by modelers to enhance data accuracy has the GREATEST risk of bias and information loss?",
+    "eng_choices": [
+      "A. Filling blank attributes in records with the mean, median, or mode within a grouping",
+      "B. Identifying and deleting duplicate entries in the data set",
+      "C. Separating multiple data attributes within one field into individual attribute columns",
+      "D. Placing numerical data into bins or buckets for a manageable quantity of correlations and result analyses"
+    ],
+    "kor_q": "다음 중 모델러가 데이터 정확도(data accuracy)를 높이기 위해 사용하는 전략 중에서 가장 큰 편향 및 정보 손실 위험을 초래하는 것은 무엇인가?",
+    "kor_choices": [
+      "A. 그룹 내의 평균, 중앙값 또는 최빈값으로 레코드의 빈 속성(blank attributes)을 채우는 것",
+      "B. 데이터 세트에서 중복된 항목을 식별하고 삭제하는 것",
+      "C. 한 필드 내의 여러 데이터 속성을 개별 속성 열로 분리하는 것",
+      "D. 관리 가능한 상관관계 및 결과 분석을 위해 수치 데이터를 빈(bin) 또는 버킷(bucket)으로 분류하는 것"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 10,
+    "eng_q": "The GREATEST benefit of using AI auditing techniques over traditional methods is that AI auditing techniques can:",
+    "eng_choices": [
+      "A. eliminate the need for human intervention.",
+      "B. ensure full compliance with regulations.",
+      "C. identify complex data patterns.",
+      "D. significantly reduce data bias."
+    ],
+    "kor_q": "전통적인 방법보다 AI 감사 기법을 사용하는 가장 큰 이점은 AI 감사 기법이 다음 중 무엇을 할 수 있다는 것인가?",
+    "kor_choices": [
+      "A. 인간의 개입 필요성을 없앤다.",
+      "B. 규정 준수를 완벽하게 보장한다.",
+      "C. 복잡한 데이터 패턴을 식별한다.",
+      "D. 데이터 편향을 상당히 줄인다."
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 11,
+    "eng_q": "An IS auditor is looking to expedite reporting for an audit with complex issues. Which of the following would be the MOST effective way for the auditor to use generative AI?",
+    "eng_choices": [
+      "A. Developing action items discussed in closing meetings for management action plans",
+      "B. Developing a draft of an executive summary based on detailed findings and audit scope",
+      "C. Revising audit conclusions with precise verbiage to describe the audit observations",
+      "D. Revising audit background and scope information based on new information from management"
+    ],
+    "kor_q": "IS 감사인은 복잡한 이슈가 있는 감사의 보고서 작성을 신속하게 처리하려고 한다. 감사인이 생성형 AI(generative AI)를 사용하는 가장 효과적인 방법은 다음 중 무엇인가?",
+    "kor_choices": [
+      "A. 종결 회의에서 논의된 경영진 조치 계획을 위한 실행 항목 개발",
+      "B. 상세 감사 결과 및 감사 범위를 기반으로 경영진 요약 초안 작성",
+      "C. 감사 관찰 사항을 설명하기 위해 정확한 용어로 감사 결론 수정",
+      "D. 경영진의 새로운 정보를 기반으로 감사 배경 및 범위 정보 수정"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 12,
+    "eng_q": "When auditing an AI system, which of the following steps ensures that AI model behavior is aligned with organizational objectives?",
+    "eng_choices": [
+      "A. Algorithm debugging",
+      "B. Data transformation",
+      "C. Model training",
+      "D. Problem framing"
+    ],
+    "kor_q": "AI 시스템을 감사할 때, AI 모델 행동이 조직 목표와 일치하는지 확인하는 단계는 다음 중 무엇인가?",
+    "kor_choices": [
+      "A. 알고리즘 디버깅",
+      "B. 데이터 변환",
+      "C. 모델 훈련",
+      "D. 문제 프레이밍"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 13,
+    "eng_q": "Which of the following provides the BEST evidence that an organization's AI integration is aligned with its overall technology strategy?",
+    "eng_choices": [
+      "A. The IT department includes many individual contributors with AI expertise.",
+      "B. Management promotes a culture of innovation.",
+      "C. The organization has developed and socialized AI use policies.",
+      "D. Key performance indicators (KPIs) have been defined for AI systems."
+    ],
+    "kor_q": "다음 중 조직의 AI 통합이 전반적인 기술 전략과 일치함을 보여주는 가장 좋은 증거는 무엇입니까?",
+    "kor_choices": [
+      "A. IT 부서에 AI 전문 지식을 가진 개별 기여자들이 많다.",
+      "B. 경영진이 혁신 문화를 장려한다.",
+      "C. 조직이 AI 사용 정책을 개발하고 전파했다.",
+      "D. AI 시스템에 대한 핵심 성과 지표(KPIs)가 정의되었다."
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 14,
+    "eng_q": "An IS auditor examining change management procedures for an AI system observes inconsistent training data validation and verification protocols prior to model retraining. Which of the following is the MOST significant risk in this context?",
+    "eng_choices": [
+      "A. Addition of AI model complexity due to inconsistent data inputs",
+      "B. Noncompliance due to inadequate model training documentation",
+      "C. Degradation of system reliability due to compromised or substandard data",
+      "D. Delays in AI model retraining due to procedural inefficiencies"
+    ],
+    "kor_q": "IS 감사인이 AI 시스템에 대한 변경 관리 절차를 검토하는 중, 모델 재훈련에 앞서 훈련 데이터 유효성 검사 및 검증 프로토콜이 일관성이 없음을 관찰했다. 이 상황에서 가장 중요한 위험은 다음 중 무엇입니까?",
+    "kor_choices": [
+      "A. 일관성 없는 데이터 입력으로 인한 AI 모델 복잡성 증가",
+      "B. 부적절한 모델 훈련 문서화로 인한 규정 미준수",
+      "C. 손상되거나 표준 미달의 데이터로 인한 시스템 신뢰성 저하",
+      "D. 절차적 비효율성으로 인한 AI 모델 재훈련 지연"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 15,
+    "eng_q": "When auditing the transparency of an AI system, which of the following would be the MOST effective way to understand the model's decision-making process?",
+    "eng_choices": [
+      "A. Evaluating the diversity of the training data set",
+      "B. Analyzing the complexity of the algorithms used",
+      "C. Assessing the computational cost of the model",
+      "D. Reviewing the explainability of AI outputs"
+    ],
+    "kor_q": "AI 시스템의 투명성(transparency)을 감사할 때, 모델의 의사결정 과정을 이해하는 가장 효과적인 방법은 다음 중 무엇입니까?",
+    "kor_choices": [
+      "A. 학습 데이터 세트의 다양성을 평가하는 것",
+      "B. 사용된 알고리즘의 복잡성을 분석하는 것",
+      "C. 모델의 계산 비용을 평가하는 것",
+      "D. AI 출력의 설명 가능성(explainability)을 검토하는 것"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 16,
+    "eng_q": "An IS auditor is evaluating an organization's data governance controls for its AI system. Which of the following represents the GREATEST risk in this context?",
+    "eng_choices": [
+      "A. Inconsistent data management practices",
+      "B. Lack of procedures for automated data backup",
+      "C. Limited frequency of AI system performance and data accuracy reviews",
+      "D. Inadequate controls over data accuracy and privacy compliance"
+    ],
+    "kor_q": "IS 감사인이 조직의 AI 시스템에 대한 데이터 거버넌스 통제를 평가하고 있습니다. 다음 중 이 상황에서 가장 큰 위험을 나타내는 것은 무엇입니까?",
+    "kor_choices": [
+      "A. 일관성 없는 데이터 관리 관행",
+      "B. 자동화된 데이터 백업 절차의 부족",
+      "C. AI 시스템 성능 및 데이터 정확성 검토 빈도의 제한",
+      "D. 데이터 정확도 및 개인 정보 보호 규정 준수에 대한 통제 부족"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 17,
+    "eng_q": "Which of the following is the MOST important consideration when auditing the data used for training an AI model?",
+    "eng_choices": [
+      "A. Timeliness",
+      "B. Predictability",
+      "C. Representativeness",
+      "D. Understandability"
+    ],
+    "kor_q": "다음 중 AI 모델 훈련에 사용되는 데이터를 감사할 때 가장 중요한 고려 사항은 무엇인가?",
+    "kor_choices": [
+      "A. 적시성 (Timeliness)",
+      "B. 예측 가능성 (Predictability)",
+      "C. 대표성 (Representativeness)",
+      "D. 이해 가능성 (Understandability)"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 18,
+    "eng_q": "During a walk-through, an IS auditor observes an AI engineer entering a prompt that manipulates the AI model's behavior. Which of the following is the BEST control to prevent this?",
+    "eng_choices": [
+      "A. Enforce an input/output template",
+      "B. Deploy adversarial training",
+      "C. Encrypt the underlying data",
+      "D. Retrain the model immediately"
+    ],
+    "kor_q": "워크쓰루(walk-through) 중에 IS 감사인이 AI 엔지니어가 AI 모델의 동작을 조작하는 프롬프트(prompt)를 입력하는 것을 관찰했습니다. 이를 방지하는 가장 좋은 통제는 다음 중 무엇입니까?",
+    "kor_choices": [
+      "A. 입력/출력 템플릿 강제 적용",
+      "B. 적대적 학습(adversarial training) 배포",
+      "C. 기본 데이터 암호화",
+      "D. 모델 즉시 재학습"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 19,
+    "eng_q": "Which of the following is the MOST effective control to safeguard a model's architecture, weights, and hyperparameters?",
+    "eng_choices": [
+      "A. Provide training to employees on best practices for AI technical security",
+      "B. Require users to sign a confidentiality agreement before accessing the model",
+      "C. Maintain detailed data audit logs of deviations in training data",
+      "D. Implement strict access controls and encryption for model components"
+    ],
+    "kor_q": "다음 중 AI 모델의 아키텍처, 가중치(weights), 및 하이퍼파라미터(hyperparameters)를 보호하는 가장 효과적인 통제는 무엇인가?",
+    "kor_choices": [
+      "A. 직원들에게 AI 기술 보안 모범 사례에 대한 교육을 제공한다.",
+      "B. 사용자에게 모델 접근 전에 기밀 유지 계약(confidentiality agreement)에 서명하도록 요구한다.",
+      "C. 훈련 데이터의 편차에 대한 상세 데이터 감사 로그를 유지한다.",
+      "D. 모델 구성 요소에 대한 엄격한 접근 통제 및 암호화(encryption)를 구현한다."
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 20,
+    "eng_q": "After AI training data has been tested for biases, which of the following is MOST important to check to validate the effectiveness of the testing?",
+    "eng_choices": [
+      "A. Feedback on data validation is obtained from key stakeholders",
+      "B. Possible impacts from AI outputs remain within the acceptable risk level",
+      "C. AI processes will meet expected service turnaround time",
+      "D. Sensitive information from users is securely masked before input"
+    ],
+    "kor_q": "AI 훈련 데이터가 편향성 테스트를 거친 후, 테스트의 효과성을 검증하기 위해 확인해야 할 가장 중요한 것은 다음 중 무엇입니까?",
+    "kor_choices": [
+      "A. 주요 이해관계자로부터 데이터 유효성 검사에 대한 피드백을 얻는 것",
+      "B. AI 출력의 잠재적 영향이 허용 가능한 위험 수준 내에 유지되는 것",
+      "C. AI 프로세스가 예상 서비스 처리 시간(service turnaround time)을 충족하는 것",
+      "D. 사용자로부터의 민감한 정보가 입력 전에 안전하게 마스킹되는 것"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 21,
+    "eng_q": "An AI social media platform uses an algorithm to increase user engagement that could unintentionally promote divisive content. Which of the following is the BEST course of action to mitigate this risk?",
+    "eng_choices": [
+      "A. Introduce controls allowing individuals to customize content preferences.",
+      "B. Suspend the algorithm until concerns are addressed.",
+      "C. Obtain users' consent for the content they wish to view.",
+      "D. Regularly audit and adjust algorithms to reduce biases."
+    ],
+    "kor_q": "AI 소셜 미디어 플랫폼이 사용자 참여를 늘리기 위한 알고리즘을 사용하는데, 이 알고리즘이 의도치 않게 분열적인 콘텐츠(divisive content)를 홍보할 수 있다. 이 위험을 완화하기 위한 가장 좋은 조치는 다음 중 무엇인가?",
+    "kor_choices": [
+      "A. 개인이 콘텐츠 환경 설정을 사용자 정의할 수 있도록 통제를 도입한다.",
+      "B. 우려 사항이 해결될 때까지 알고리즘을 중단한다.",
+      "C. 사용자가 보고 싶어 하는 콘텐츠에 대한 동의를 얻는다.",
+      "D. 편향성을 줄이기 위해 알고리즘을 정기적으로 감사하고 조정한다."
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 22,
+    "eng_q": "Which of the following is the GREATEST risk associated with using AI in audit planning?",
+    "eng_choices": [
+      "A. Increased planning costs",
+      "B. Scope creep",
+      "C. Incomplete data",
+      "D. Limited knowledge"
+    ],
+    "kor_q": "다음 중 감사 계획(audit planning)에 AI를 사용하는 것과 관련된 가장 큰 위험은 무엇입니까?",
+    "kor_choices": [
+      "A. 증가된 계획 비용",
+      "B. 범위 확장(Scope creep)",
+      "C. 불완전한 데이터(Incomplete data)",
+      "D. 제한된 지식"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 23,
+    "eng_q": "An IS auditor notes the combined number of records utilized within the training, validation, and testing data sets exceeds the total number of records in the original data set. Which of the following is MOST important for the auditor to determine?",
+    "eng_choices": [
+      "A. Whether the training, validation, and testing data sets were created in the correct order",
+      "B. Whether data leakage occurred from utilizing overlapping records in the data sets",
+      "C. Whether a sufficient number of records were utilized in the training data set",
+      "D. Whether the validation data set utilized the same number of records as the training data sets"
+    ],
+    "kor_q": "IS 감사인이 훈련(training), 검증(validation) 및 테스트(testing) 데이터 세트에 사용된 레코드의 총합이 원본 데이터 세트의 총 레코드 수를 초과한다는 점을 확인했다. 다음 중 감사인이 검증해야 할 가장 중요한 것은 무엇인가?",
+    "kor_choices": [
+      "A. 훈련, 검증 및 테스트 데이터 세트가 올바른 순서로 생성되었는지 여부",
+      "B. 데이터 세트의 중복 레코드를 사용하여 데이터 유출(data leakage)이 발생했는지 여부",
+      "C. 훈련 데이터 세트에 충분한 수의 레코드가 사용되었는지 여부",
+      "D. 검증 데이터 세트가 훈련 데이터 세트와 동일한 수의 레코드를 사용했는지 여부"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 24,
+    "eng_q": "In the context of an AI implementation, which of the following actions is MOST critical for an organization's change management program?",
+    "eng_choices": [
+      "A. Ensuring the organization has a dedicated AI governance committee",
+      "B. Reviewing documentation for AI system changes, updates, and patches",
+      "C. Conducting a comprehensive risk assessment specific to AI-related changes",
+      "D. Verifying that all employees have completed mandatory AI ethics training"
+    ],
+    "kor_q": "AI 구현 상황에서, 조직의 변경 관리 프로그램에 가장 중요한 조치는 다음 중 무엇인가?",
+    "kor_choices": [
+      "A. 조직이 전담 AI 거버넌스 위원회를 갖추도록 보장하는 것",
+      "B. AI 시스템 변경, 업데이트 및 패치에 대한 문서를 검토하는 것",
+      "C. AI 관련 변경 사항에 특화된 포괄적인 위험 평가를 수행하는 것",
+      "D. 모든 직원이 필수 AI 윤리 교육을 완료했는지 확인하는 것"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 25,
+    "eng_q": "Which of the following controls would MOST effectively mitigate worst-case service disruption scenarios affecting an AI-based application system?",
+    "eng_choices": [
+      "A. Performing periodic tabletop exercises",
+      "B. Implementing a kill chain process in the event of disruption",
+      "C. Updating key risk indicators (KRIs) regularly",
+      "D. Including a range of AI disruption scenarios in the disaster recovery plan (DRP)"
+    ],
+    "kor_q": "다음 중 AI 기반 애플리케이션 시스템에 영향을 미치는 최악의 서비스 중단 시나리오를 가장 효과적으로 완화하는 통제는 무엇입니까?",
+    "kor_choices": [
+      "A. 주기적인 모의 훈련(tabletop exercises) 수행",
+      "B. 중단 발생 시 킬 체인 프로세스 구현",
+      "C. 핵심 위험 지표(KRIs)를 정기적으로 업데이트",
+      "D. 재해 복구 계획(DRP)에 다양한 AI 중단 시나리오 포함"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 26,
+    "eng_q": "An AI healthcare diagnostic tool requires large volumes of patient data, raising concerns about privacy and data breaches. Which of the following is the MOST effective strategy to mitigate this risk?",
+    "eng_choices": [
+      "A. Encrypt the data and transmit it through a secure channel.",
+      "B. Limit the tool's access to only publicly available datasets.",
+      "C. Collect data from all patients to use for data analysis.",
+      "D. Use synthetic data or anonymized data sets for model training."
+    ],
+    "kor_q": "AI 헬스케어 진단 도구는 대량의 환자 데이터를 필요로 하며, 이로 인해 개인 정보 보호 및 데이터 유출에 대한 우려가 증가하고 있다. 다음 중 이 위험을 완화하기 위한 가장 효과적인 전략은 무엇인가?",
+    "kor_choices": [
+      "A. 데이터를 암호화하고 보안 채널을 통해 전송한다.",
+      "B. 도구의 접근을 공개적으로 이용 가능한 데이터 세트로만 제한한다.",
+      "C. 모든 환자로부터 데이터를 수집하여 데이터 분석에 사용한다.",
+      "D. 모델 훈련을 위해 합성 데이터(synthetic data) 또는 익명화된(anonymized) 데이터 세트를 사용한다."
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 27,
+    "eng_q": "An insurance company uses an AI model to set premium rates. To align with AI-related policies on fairness, which of the following is the FIRST course of action?",
+    "eng_choices": [
+      "A. Training alternate AI models and comparing biases with the primary model",
+      "B. Reviewing AI model training data to identify potential biases",
+      "C. Modifying the AI model's training dataset to address potential biases",
+      "D. Allowing customers to contest premium rates provided by the AI model"
+    ],
+    "kor_q": "보험 회사가 AI 모델을 사용하여 보험료율을 설정합니다. 공정성에 관한 AI 관련 정책을 준수하기 위해 가장 먼저 취해야 할 조치는 다음 중 무엇입니까?",
+    "kor_choices": [
+      "A. 대체 AI 모델을 훈련하고 주 모델과의 편향성을 비교하는 것",
+      "B. AI 모델 훈련 데이터를 검토하여 잠재적인 편향성을 식별하는 것",
+      "C. 잠재적인 편향성을 해결하기 위해 AI 모델의 훈련 데이터 세트를 수정하는 것",
+      "D. 고객이 AI 모델이 제공한 보험료율에 이의를 제기할 수 있도록 허용하는 것"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 28,
+    "eng_q": "Which of the following is the MOST important consideration for change management related to the organization-wide adoption of AI systems and tools?",
+    "eng_choices": [
+      "A. Direct involvement from organization senior leadership",
+      "B. Implementation of AI-powered systems with shorter user training cycles",
+      "C. Phased implementation and stringent project stage gates",
+      "D. Establishment of organization data governance and infrastructure readiness"
+    ],
+    "kor_q": "조직 전체 AI 시스템 및 도구 도입과 관련된 변경 관리에서 가장 중요한 고려 사항은 다음 중 무엇입니까?",
+    "kor_choices": [
+      "A. 조직 고위 리더십의 직접적인 참여",
+      "B. 사용자 교육 주기가 더 짧은 AI 기반 시스템 구현",
+      "C. 단계적 구현 및 엄격한 프로젝트 단계 게이트",
+      "D. 조직 데이터 거버넌스 및 인프라 준비 상태 확립"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 29,
+    "eng_q": "Which of the following should be of GREATEST concern to an IS auditor when reviewing ethical considerations for an AI solution?",
+    "eng_choices": [
+      "A. The decision-making process is unexplainable.",
+      "B. The solution is hosted on a shared cloud environment.",
+      "C. The model has not been retrained recently.",
+      "D. The solution documentation is still in draft."
+    ],
+    "kor_q": "IS 감사인이 AI 솔루션에 대한 윤리적 고려 사항을 검토할 때 가장 큰 우려 사항은 다음 중 무엇입니까?",
+    "kor_choices": [
+      "A. 의사결정 과정이 설명 불가능함",
+      "B. 솔루션이 공유 클라우드 환경에서 호스팅됨",
+      "C. 모델이 최근 재학습되지 않았음",
+      "D. 솔루션 문서가 아직 초안 상태임"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 30,
+    "eng_q": "Which of the following should be done FIRST when an attacker exfiltrates sensitive information from an AI model?",
+    "eng_choices": [
+      "A. Implement rate limiting and query restrictions to reduce exploitation attempts.",
+      "B. Isolate impacted systems until the attack vector is identified.",
+      "C. Rebuild the AI model using a more secure architecture.",
+      "D. Inform regulators and affected stakeholders of a potential data breach."
+    ],
+    "kor_q": "공격자가 AI 모델에서 민감한 정보(sensitive information)를 반출했을 때 가장 먼저(FIRST) 수행해야 할 조치는 다음 중 무엇인가?",
+    "kor_choices": [
+      "A. 착취 시도를 줄이기 위해 속도 제한 및 쿼리 제한을 구현한다.",
+      "B. 공격 벡터가 식별될 때까지 영향을 받는 시스템을 격리한다.",
+      "C. 더 안전한 아키텍처를 사용하여 AI 모델을 재구축한다.",
+      "D. 잠재적인 데이터 침해 사실을 규제 기관 및 영향을 받은 이해관계자에게 통지한다."
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 31,
+    "eng_q": "An IS auditor is reviewing a dataset used by a university to train a predictive machine learning model. Which of the following MOST likely indicates risk that the model could not process all data and make necessary correlations?",
+    "eng_choices": [
+      "A. Student Number field in integer format",
+      "B. Grade Level field in float format",
+      "C. Final Grade Percent field in object format",
+      "D. Having an undergraduate degree in Boolean format"
+    ],
+    "kor_q": "IS 감사인이 대학에서 예측 머신러닝 모델을 훈련하는 데 사용되는 데이터 세트를 검토하고 있다. 다음 중 모델이 모든 데이터를 처리하고 필요한 상관관계를 만들 수 없을 위험을 가장 잘 나타내는 것은 무엇입니까?",
+    "kor_choices": [
+      "A. 학생 번호 필드가 정수(integer) 형식인 것",
+      "B. 학년 필드가 부동 소수점(float) 형식인 것",
+      "C. 최종 학점 백분율 필드가 객체(object) 형식인 것",
+      "D. 학부 학위를 부울(Boolean) 형식으로 가지고 있는 것"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 32,
+    "eng_q": "Which of the following correctly summarizes the conclusions of the model card excerpt provided? Model Card - Electrical Grid Predictive Maintenance Model ● Description: AI model designed to predict maintenance needs for electrical grid components, reduce unplanned downtime, and improve grid reliability. ● Inputs: Real-time sensor data, historical maintenance records, and operational logs. ● Outputs: Maintenance needs predictions for 60 & 90 days. Evaluation: ● Approach: Cross-validation and validation of accuracy, precision, and recall. ● Results: Accuracy 72%; Precision 60%; Recall 95%; F1 76%",
+    "eng_choices": [
+      "A. The AI model correctly predicts maintenance needs 95% of the time.",
+      "B. The electrical grid uptime is expected to be 72% of the time.",
+      "C. Grid failure is predicted to occur after 90 days.",
+      "D. F1 indicates that the model identifies true maintenance needs 76% of the time."
+    ],
+    "kor_q": "다음 중 제시된 모델 카드 발췌문의 결론을 정확하게 요약한 것은 무엇인가? 모델 카드 - 전력망 예측 유지보수 모델 ● 설명: 전력망 구성 요소의 유지보수 필요성을 예측하고, 계획되지 않은 가동 중지 시간을 줄이며, 전력망 신뢰성을 개선하기 위해 설계된 AI 모델. ● 입력: 실시간 센서 데이터, 과거 유지보수 기록, 운영 로그. ● 출력: 60일 및 90일 유지보수 필요성 예측. 평가: ● 접근 방식: 교차 검증 및 정확도, 정밀도, 재현율 검증. ● 결과: 정확도(Accuracy) 72%; 정밀도(Precision) 60%; 재현율(Recall) 95%; F1 점수 76%",
+    "kor_choices": [
+      "A. AI 모델은 유지보수 필요성을 95%의 확률로 정확하게 예측한다.",
+      "B. 전력망 가동 시간은 72%일 것으로 예상된다.",
+      "C. 90일 이후에 전력망 고장이 발생할 것으로 예측된다.",
+      "D. F1 점수는 모델이 실제 유지보수 필요성을 76%의 확률로 식별한다는 것을 나타낸다."
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 33,
+    "eng_q": "An IS auditor is evaluating an organization's incident management program to ensure it is sufficiently prepared to manage AI-related incidents. Which of the following is MOST important for the auditor to validate?",
+    "eng_choices": [
+      "A. The program mandates retraining AI systems after incidents are investigated.",
+      "B. The program uses past AI-related incidents and resolutions to categorize current incidents.",
+      "C. The program includes processes to respond to AI model drift and data integrity attacks.",
+      "D. The program prioritizes incidents based on alignment with industry leading practices."
+    ],
+    "kor_q": "IS 감사인이 조직의 사고 관리 프로그램이 AI 관련 사고를 관리하기에 충분히 준비되었는지 평가하고 있습니다. 다음 중 감사인이 검증해야 할 가장 중요한 것은 무엇입니까?",
+    "kor_choices": [
+      "A. 프로그램이 사고 조사 후 AI 시스템 재훈련을 의무화하는 것.",
+      "B. 프로그램이 과거 AI 관련 사고 및 해결책을 사용하여 현재 사고를 분류하는 것.",
+      "C. 프로그램이 AI 모델 드리프트 및 데이터 무결성 공격에 대응하는 프로세스를 포함하는 것.",
+      "D. 프로그램이 업계 선도 관행과의 일치에 기반하여 사고의 우선순위를 정하는 것."
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 34,
+    "eng_q": "An organization's system development process has been enhanced with AI. Which of the following features presents the GREATEST risk?",
+    "eng_choices": [
+      "A. The AI allocates resources for new system development projects.",
+      "B. Non-technical users are validating AI results.",
+      "C. The AI personalizes applications for the user.",
+      "D. All codes are generated by AI without human oversight."
+    ],
+    "kor_q": "조직의 시스템 개발 프로세스가 AI로 강화되었다. 다음 특징 중 가장 큰 위험을 제시하는 것은 무엇입니까?",
+    "kor_choices": [
+      "A. AI가 새로운 시스템 개발 프로젝트에 자원을 할당하는 것",
+      "B. 비기술적인 사용자가 AI 결과를 검증하는 것",
+      "C. AI가 사용자를 위해 애플리케이션을 개인화하는 것",
+      "D. 모든 코드가 인간의 감독 없이 AI에 의해 생성되는 것"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 35,
+    "eng_q": "Which of the following is the PRIMARY objective of performing adversarial testing on AI models?",
+    "eng_choices": [
+      "A. Validating AI incident response plans",
+      "B. Determining key risk indicators (KRIs)",
+      "C. Fostering security awareness",
+      "D. Identifying control gaps"
+    ],
+    "kor_q": "다음 중 AI 모델에 대한 적대적 테스트(adversarial testing)를 수행하는 **주된 목적(PRIMARY objective)**은 무엇인가?",
+    "kor_choices": [
+      "A. AI 사고 대응 계획을 검증하는 것",
+      "B. 핵심 위험 지표(KRIs)를 결정하는 것",
+      "C. 보안 인식을 높이는 것",
+      "D. 통제 격차(control gaps)를 식별하는 것"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 36,
+    "eng_q": "When using off-the-shelf AI models, which of the following is the MOST appropriate way for organizations to approach vendor management?",
+    "eng_choices": [
+      "A. Ensure a minimum of three quotes have been obtained for market research and comparison.",
+      "B. Establish responsibility and clear terms for model updates and support.",
+      "C. Only use models from vendors with globally recognized accreditation.",
+      "D. Use the vendor only if the contract has been reviewed by the information security department."
+    ],
+    "kor_q": "기성품(off-the-shelf) AI 모델을 사용할 때, 조직이 벤더 관리(vendor management)에 접근하는 가장 적절한 방법은 다음 중 무엇인가?",
+    "kor_choices": [
+      "A. 시장 조사 및 비교를 위해 최소 세 곳의 견적을 확보하는 것",
+      "B. 모델 업데이트 및 지원에 대한 책임과 명확한 조건을 설정하는 것",
+      "C. 전 세계적으로 인정받는 인증을 받은 벤더의 모델만 사용하는 것",
+      "D. 정보 보안 부서에서 계약을 검토한 경우에만 해당 벤더를 사용하는 것"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 37,
+    "eng_q": "An organization is training a skin cancer recognition model. Photographs collected from which of the following sources would present the GREATEST risk associated with data integrity?",
+    "eng_choices": [
+      "A. Research facility receiving grants for cancer research",
+      "B. Open-source data augmentation files",
+      "C. Social media platform with images from all over the world",
+      "D. Cohort of dermatologists with signed patient consent forms"
+    ],
+    "kor_q": "한 조직이 피부암 인식 모델을 훈련시키고 있다. 다음 중 어떤 출처에서 수집된 사진이 **데이터 무결성(data integrity)**과 관련된 가장 큰 위험을 제시하는가?",
+    "kor_choices": [
+      "A. 암 연구 보조금을 받는 연구 시설",
+      "B. 오픈 소스 데이터 증강 파일",
+      "C. 전 세계의 이미지를 가진 소셜 미디어 플랫폼",
+      "D. 서명된 환자 동의서가 있는 피부과 의사 코호트"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 38,
+    "eng_q": "Which of the following is the PRIMARY benefit of implementing a robust data governance framework specific to AI solutions in an organization?",
+    "eng_choices": [
+      "A. It focuses on enhancing the accuracy and reliability of AI model predictions.",
+      "B. It accelerates AI implementation timelines by fully automating data preparation processes.",
+      "C. It fosters adherence to industry regulations while minimizing the risk of data breaches and privacy violations.",
+      "D. It reduces the need for human oversight, ensuring seamless and autonomous data governance."
+    ],
+    "kor_q": "다음 중 조직에서 AI 솔루션에 특화된 강력한 데이터 거버넌스 프레임워크를 구현하는 주된 이점은 무엇입니까?",
+    "kor_choices": [
+      "A. AI 모델 예측의 정확성과 신뢰성을 향상시키는 데 중점을 둡니다.",
+      "B. 데이터 준비 프로세스를 완전히 자동화하여 AI 구현 일정을 가속화합니다.",
+      "C. 데이터 유출 및 개인 정보 보호 위반 위험을 최소화하면서 산업 규정을 준수하도록 촉진합니다.",
+      "D. 인간 감독의 필요성을 줄여 원활하고 자율적인 데이터 거버넌스를 보장합니다."
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 39,
+    "eng_q": "From a data appropriateness and bias perspective, which of the following should be of GREATEST concern when reviewing an AI model used in a credit scoring system?",
+    "eng_choices": [
+      "A. The model incorporates the applicant's loan history to assess spending habits.",
+      "B. The model utilizes historical credit data to predict future credit behavior.",
+      "C. The model considers the applicant's income level as a key factor in the credit decision.",
+      "D. The model uses postal codes as a primary factor in determining creditworthiness."
+    ],
+    "kor_q": "신용 평가 시스템에 사용되는 AI 모델을 검토할 때, 데이터의 적절성 및 편향성 관점에서 다음 중 가장 큰 우려 사항은 무엇입니까?",
+    "kor_choices": [
+      "A. 모델이 신청자의 대출 이력을 포함하여 소비 습관을 평가하는 것",
+      "B. 모델이 과거 신용 데이터를 활용하여 미래 신용 행동을 예측하는 것",
+      "C. 모델이 신청자의 소득 수준을 신용 결정의 주요 요소로 고려하는 것",
+      "D. 모델이 우편 번호(postal codes)를 신용도를 결정하는 주요 요소로 사용하는 것"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 40,
+    "eng_q": "Which of the following is the BEST way to ensure data fed into an AI model aligns with business objectives?",
+    "eng_choices": [
+      "A. Normalize the data within expected tolerances",
+      "B. Change to new data sources",
+      "C. Document the data input requirements",
+      "D. Define new data attributes"
+    ],
+    "kor_q": "다음 중 AI 모델에 입력되는 데이터가 비즈니스 목표와 일치하는지 확인하는 가장 좋은 방법은 무엇입니까?",
+    "kor_choices": [
+      "A. 예상 허용 오차 내에서 데이터를 정규화한다.",
+      "B. 새로운 데이터 소스로 변경한다.",
+      "C. 데이터 입력 요구 사항을 문서화한다.",
+      "D. 새로운 데이터 속성을 정의한다."
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 41,
+    "eng_q": "An organization seeks to sustain effective AI governance and risk management amid rapidly evolving AI technologies. Which of the following represents the MOST effective course of action?",
+    "eng_choices": [
+      "A. Provide role-specific AI training to technical staff.",
+      "B. Outsource AI training to external vendors.",
+      "C. Conduct comprehensive AI training for senior management.",
+      "D. Integrate continuous AI training into security awareness programs."
+    ],
+    "kor_q": "한 조직이 급변하는 AI 기술 속에서 효과적인 AI 거버넌스와 위험 관리를 지속하고자 한다. 다음 중 가장 효과적인 조치는 무엇입니까?",
+    "kor_choices": [
+      "A. 기술 직원에게 역할별 AI 교육을 제공한다.",
+      "B. AI 교육을 외부 벤더에게 아웃소싱한다.",
+      "C. 고위 경영진을 대상으로 포괄적인 AI 교육을 실시한다.",
+      "D. 지속적인 AI 교육을 보안 인식 프로그램에 통합한다."
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 42,
+    "eng_q": "An organization deployed an AI-powered customer service chatbot trained using customer chat logs. During a risk assessment, which issue should be the IS auditor's GREATEST concern?",
+    "eng_choices": [
+      "A. Limited AI model capability to incorporate new data",
+      "B. Obsolete procedures leading to inadequate data integrity validation",
+      "C. Reputational impacts from inaccurate chatbot responses",
+      "D. Insufficient access controls leading to unauthorized customer data exposure"
+    ],
+    "kor_q": "한 조직이 고객 채팅 로그를 사용하여 학습된 AI 기반 고객 서비스 챗봇을 배포했습니다. 위험 평가 시 IS 감사인의 가장 큰 우려 사항은 다음 중 무엇입니까?",
+    "kor_choices": [
+      "A. 새로운 데이터를 통합하는 AI 모델 능력이 제한적인 것",
+      "B. 부적절한 데이터 무결성 검증을 초래하는 구식 절차",
+      "C. 부정확한 챗봇 응답으로 인한 평판 영향",
+      "D. 고객 데이터의 무단 노출을 초래하는 불충분한 접근 통제"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 43,
+    "eng_q": "Which of the following is MOST important for an IS auditor to review during an AI system audit in order to determine compliance with intellectual property and data rights?",
+    "eng_choices": [
+      "A. Data performance metrics",
+      "B. Data usage agreements",
+      "C. Use of open-source intellectual property",
+      "D. Model runtime efficiency logs"
+    ],
+    "kor_q": "다음 중 지적 재산권(intellectual property, IP) 및 데이터 권리(data rights) 준수 여부를 판단하기 위해 IS 감사인이 AI 시스템 감사 중에 검토해야 할 가장 중요한 것은 무엇인가?",
+    "kor_choices": [
+      "A. 데이터 성능 지표",
+      "B. 데이터 사용 계약(Data usage agreements)",
+      "C. 오픈 소스 지적 재산 사용",
+      "D. 모델 런타임 효율성 로그"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 44,
+    "eng_q": "Which of the following is the MOST important purpose of conducting a risk assessment for AI models within an organization?",
+    "eng_choices": [
+      "A. Categorizing data used by the AI model",
+      "B. Defining mitigation strategies for AI deployment",
+      "C. Monitoring AI model performance on an ongoing basis",
+      "D. Determining whether AI model outputs align with established use cases"
+    ],
+    "kor_q": "다음 중 조직 내 AI 모델에 대한 위험 평가를 수행하는 가장 중요한 목적은 무엇인가?",
+    "kor_choices": [
+      "A. AI 모델에 사용되는 데이터를 분류하는 것",
+      "B. AI 배포를 위한 완화 전략(mitigation strategies)을 정의하는 것",
+      "C. AI 모델 성능을 지속적으로 모니터링하는 것",
+      "D. AI 모델 출력이 확립된 사용 사례와 일치하는지 확인하는 것"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 45,
+    "eng_q": "An organization uses an AI image generation platform to create promotional materials. An IS auditor identifies that the platform includes copyrighted images in its training data. Which of the following is the auditor's BEST recommendation to address this issue?",
+    "eng_choices": [
+      "A. Implement a manual review process to ensure no copyrighted images are used in generated outputs.",
+      "B. Use a platform that certifies the provenance and licensing of its training data.",
+      "C. Label all AI-generated images to disclaim the possibility of third-party content.",
+      "D. Suspend the use of the platform until the training data is sanitized."
+    ],
+    "kor_q": "조직은 홍보 자료를 만들기 위해 AI 이미지 생성 플랫폼을 사용한다. IS 감사인은 이 플랫폼이 훈련 데이터에 저작권이 있는 이미지(copyrighted images)를 포함하고 있음을 확인했다. 다음 중 이 문제를 해결하기 위한 감사인의 가장 좋은 권고는 무엇인가?",
+    "kor_choices": [
+      "A. 생성된 출력물에 저작권이 있는 이미지가 사용되지 않도록 수동 검토 프로세스를 구현한다.",
+      "B. 훈련 데이터의 출처(provenance)와 라이선스(licensing)를 인증하는 플랫폼을 사용한다.",
+      "C. 제3자 콘텐츠의 가능성을 부인하기 위해 모든 AI 생성 이미지에 라벨을 붙인다.",
+      "D. 훈련 데이터가 정화될 때까지 플랫폼 사용을 중단한다."
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 46,
+    "eng_q": "Which of the following should be an IS auditor's GREATEST concern when using a predictive AI tool to analyze data abnormalities?",
+    "eng_choices": [
+      "A. The false positives or false negatives generated by the AI tool",
+      "B. The ease of integrating the AI tool with existing data audit software",
+      "C. The speed at which the AI tool processes large data sets",
+      "D. The cost of implementing and maintaining the AI tool for data audit purposes"
+    ],
+    "kor_q": "예측 AI 도구를 사용하여 데이터 이상 징후를 분석할 때 IS 감사인의 가장 큰 우려 사항은 다음 중 무엇입니까?",
+    "kor_choices": [
+      "A. AI 도구에서 생성되는 오탐(false positives) 또는 미탐(false negatives)",
+      "B. 기존 데이터 감사 소프트웨어와 AI 도구를 통합하는 용이성",
+      "C. AI 도구가 대규모 데이터 세트를 처리하는 속도",
+      "D. 데이터 감사 목적으로 AI 도구를 구현하고 유지하는 비용"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 47,
+    "eng_q": "An organization is developing an AI system that integrates data from multiple external sources without clearly defined data ownership policies. Which of the following is the GREATEST concern in this situation?",
+    "eng_choices": [
+      "A. Deficiencies in policies and procedures validating AI model accuracy",
+      "B. Limited documentation of user access permissions",
+      "C. Excessive dependence on automated data collection and cleansing",
+      "D. Gaps in AI privacy compliance and accountability"
+    ],
+    "kor_q": "한 조직이 명확하게 정의된 데이터 소유권 정책 없이 다수의 외부 소스에서 데이터를 통합하는 AI 시스템을 개발하고 있다. 이 상황에서 가장 큰 우려 사항은 다음 중 무엇입니까?",
+    "kor_choices": [
+      "A. AI 모델 정확도를 검증하는 정책 및 절차의 결함",
+      "B. 사용자 접근 권한에 대한 문서화 부족",
+      "C. 자동화된 데이터 수집 및 정제에 대한 과도한 의존",
+      "D. AI 개인 정보 보호 준수 및 책임(accountability)의 격차"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 48,
+    "eng_q": "Which of the following is the GREATEST challenge facing IS auditors evaluating the explainability of generative AI models?",
+    "eng_choices": [
+      "A. Differences of opinion regarding model types",
+      "B. Difficulties in preventing the input of biased data",
+      "C. Performance issues due to excessive computation",
+      "D. Algorithms changing as AI continues to learn"
+    ],
+    "kor_q": "다음 중 생성형 AI 모델의 설명 가능성(explainability)을 평가하는 IS 감사인이 직면하는 가장 큰 도전과제는 무엇인가?",
+    "kor_choices": [
+      "A. 모델 유형에 대한 의견 차이",
+      "B. 편향된 데이터 입력 방지의 어려움",
+      "C. 과도한 계산으로 인한 성능 문제",
+      "D. AI가 계속 학습함에 따라 알고리즘이 변경되는 것"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 49,
+    "eng_q": "An IS auditor reviewed an AI-enabled software for processing a bank's financial information and discovered errors in the training data. Which of the following would BEST mitigate this risk?",
+    "eng_choices": [
+      "A. Functional testing of the application",
+      "B. Data quality testing",
+      "C. User interface testing",
+      "D. Model validation on benchmark data"
+    ],
+    "kor_q": "IS 감사인이 은행의 금융 정보 처리를 위한 AI 기반 소프트웨어를 검토하고 학습 데이터에서 오류를 발견했습니다. 이 위험을 가장 잘 완화하는 것은 다음 중 무엇입니까?",
+    "kor_choices": [
+      "A. 애플리케이션의 기능 테스트",
+      "B. 데이터 품질 테스트",
+      "C. 사용자 인터페이스 테스트",
+      "D. 벤치마크 데이터에 대한 모델 유효성 검사"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 50,
+    "eng_q": "Which of the following AI system characteristics would BEST help an IS auditor evaluate the system's algorithm?",
+    "eng_choices": [
+      "A. The AI system algorithm uses training data to inform decision output.",
+      "B. The AI system provides multiple options for model training.",
+      "C. The AI system provides transparent justification of decisions.",
+      "D. The AI system uses archived transaction data to provide decisions."
+    ],
+    "kor_q": "다음 중 AI 시스템의 특성 중 IS 감사인이 시스템의 알고리즘을 평가하는 데 가장 잘 도움이 되는 것은 무엇인가?",
+    "kor_choices": [
+      "A. AI 시스템 알고리즘이 훈련 데이터를 사용하여 의사 결정 출력을 알리는 것",
+      "B. AI 시스템이 모델 훈련을 위한 여러 옵션을 제공하는 것",
+      "C. AI 시스템이 결정에 대한 투명한 정당화(justification)를 제공하는 것",
+      "D. AI 시스템이 보관된 거래 데이터를 사용하여 결정을 제공하는 것"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 51,
+    "eng_q": "Which of the following is the PRIMARY purpose of an AI acceptable use policy?",
+    "eng_choices": [
+      "A. Establishing guidance on the ethical use of AI",
+      "B. Outlining AI usage monitoring procedures",
+      "C. Educating employees on where to find and how to use AI tools",
+      "D. Explaining the distinction between different types of AI"
+    ],
+    "kor_q": "다음 중 AI 수용 가능 사용 정책(AI acceptable use policy, AUP)의 **주된 목적(PRIMARY purpose)**은 무엇인가?",
+    "kor_choices": [
+      "A. AI의 윤리적 사용에 대한 지침을 확립하는 것",
+      "B. AI 사용 모니터링 절차를 개괄적으로 설명하는 것",
+      "C. 직원들에게 AI 도구를 어디에서 찾고 어떻게 사용해야 하는지 교육하는 것",
+      "D. 다양한 유형의 AI 간의 구별을 설명하는 것"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 52,
+    "eng_q": "Which of the following key performance indicators (KPIs) are MOST important when evaluating whether an AI model meets business objectives?",
+    "eng_choices": [
+      "A. Cost of resources required for AI model training",
+      "B. Number of users interacting with the AI model",
+      "C. Frequency of AI model retraining",
+      "D. AI model accuracy in predicting actual outcomes"
+    ],
+    "kor_q": "다음 중 AI 모델이 비즈니스 목표를 충족하는지 평가할 때 가장 중요한 핵심 성과 지표(KPI)는 무엇인가?",
+    "kor_choices": [
+      "A. AI 모델 훈련에 필요한 자원 비용",
+      "B. AI 모델과 상호 작용하는 사용자 수",
+      "C. AI 모델 재훈련 빈도",
+      "D. 실제 결과 예측에 대한 AI 모델의 정확도"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 53,
+    "eng_q": "When reviewing contracts or other lengthy documentation in the planning phase, which of the following tools would BEST extract relevant information?",
+    "eng_choices": [
+      "A. Robotic process automation (RPA)",
+      "B. Autoregressive sequencing model",
+      "C. Predictive analytics",
+      "D. Natural language processing"
+    ],
+    "kor_q": "감사 계획 단계에서 계약서 또는 기타 장문의 문서를 검토할 때, 관련 정보를 추출하는 데 가장 적합한 도구는 다음 중 무엇인가?",
+    "kor_choices": [
+      "A. 로봇 프로세스 자동화 (RPA)",
+      "B. 자기회귀 순차 모델 (Autoregressive sequencing model)",
+      "C. 예측 분석 (Predictive analytics)",
+      "D. 자연어 처리 (Natural language processing)"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 54,
+    "eng_q": "Which of the following BEST detects model drift or unexpected changes in AI model outputs?",
+    "eng_choices": [
+      "A. Standardization of AI configurations",
+      "B. Anomaly monitoring",
+      "C. AI model documentation reviews",
+      "D. AI model retraining"
+    ],
+    "kor_q": "다음 중 모델 드리프트(model drift) 또는 AI 모델 출력의 예상치 못한 변화를 가장 잘 탐지하는 것은 무엇인가?",
+    "kor_choices": [
+      "A. AI 구성의 표준화",
+      "B. 이상 징후 모니터링",
+      "C. AI 모델 문서 검토",
+      "D. AI 모델 재훈련"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 55,
+    "eng_q": "An organization is adopting AI for its procurement and inventory teams, raising concern from stakeholders that they will lose their jobs due to AI. Which of the following is the BEST way for the IS auditor to assess whether the potential negative impacts were minimized?",
+    "eng_choices": [
+      "A. Review human-centered design practices to determine how they were considered.",
+      "B. Review the AI roadmap for short-term and long-term milestones.",
+      "C. Review how the project management team collected feedback in engagement activities.",
+      "D. Review the current state assessment of how AI may impact the organization."
+    ],
+    "kor_q": "한 조직이 조달 및 재고 팀에 AI를 도입하고 있으며, 이해관계자들은 AI로 인해 일자리를 잃을 것을 우려하고 있다. 다음 중 IS 감사인이 잠재적인 부정적 영향이 최소화되었는지 평가하는 가장 좋은 방법은 무엇인가?",
+    "kor_choices": [
+      "A. 인간 중심 설계(human-centered design) 관행이 어떻게 고려되었는지 검토한다.",
+      "B. 단기 및 장기 이정표에 대한 AI 로드맵을 검토한다.",
+      "C. 프로젝트 관리 팀이 참여 활동에서 피드백을 수집한 방법을 검토한다.",
+      "D. AI가 조직에 미칠 수 있는 영향에 대한 현재 상태 평가를 검토한다."
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 56,
+    "eng_q": "When an IS auditor uses generative AI with external RAG (retrieval-augmented generation) to gather evidence during an audit, which of the following poses the GREATEST data security risk?",
+    "eng_choices": [
+      "A. Sensitive internal context may be included in queries sent to external services.",
+      "B. Personal information may be shared based on model training data.",
+      "C. External search engines only respond to public data.",
+      "D. The model might fail to retrieve data from the vector."
+    ],
+    "kor_q": "IS 감사인이 외부 RAG(검색 증강 생성)가 있는 생성형 AI를 사용하여 감사 중에 증거를 수집할 때, 다음 중 가장 큰 데이터 보안 위험을 초래하는 것은 무엇입니까?",
+    "kor_choices": [
+      "A. 민감한 내부 컨텍스트가 외부 서비스로 전송되는 쿼리에 포함될 수 있음",
+      "B. 모델 학습 데이터를 기반으로 개인 정보가 공유될 수 있음",
+      "C. 외부 검색 엔진이 공개 데이터에만 응답함",
+      "D. 모델이 벡터로부터 데이터를 검색하지 못할 수 있음"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 57,
+    "eng_q": "An organization has deployed a generative AI system for customer support that includes frequent updates to the AI model after deployment. Which of the following represents the GREATEST risk?",
+    "eng_choices": [
+      "A. Lack of a change management policy specific to AI",
+      "B. Overreliance on manual review of AI model outputs",
+      "C. Lack of continuous monitoring for model changes",
+      "D. Lack of a dedicated AI governance committee"
+    ],
+    "kor_q": "한 조직이 배포 후 AI 모델에 대한 잦은 업데이트가 포함된 고객 지원을 위한 생성형 AI 시스템을 배포했다. 다음 중 가장 큰 위험은 무엇입니까?",
+    "kor_choices": [
+      "A. AI에 특화된 변경 관리 정책의 부재",
+      "B. AI 모델 출력의 수동 검토에 대한 과도한 의존",
+      "C. 모델 변경에 대한 지속적인 모니터링의 부재",
+      "D. 전담 AI 거버넌스 위원회의 부재"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 58,
+    "eng_q": "Which of the following is the MOST important task when gathering data during the AI system development process?",
+    "eng_choices": [
+      "A. Stratifying the data",
+      "B. Isolating the system",
+      "C. Cleaning the data",
+      "D. Training the system"
+    ],
+    "kor_q": "다음 중 AI 시스템 개발 과정에서 데이터를 수집할 때 가장 중요한 작업은 무엇인가?",
+    "kor_choices": [
+      "A. 데이터를 계층화하는 것",
+      "B. 시스템을 격리하는 것",
+      "C. 데이터를 정리하는 것",
+      "D. 시스템을 훈련하는 것"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 59,
+    "eng_q": "An IS auditor is auditing an AI system that predicts inventory needs. The system recently failed to predict a stock outage for a key product. Which of the following audit tests would BEST validate the system's accuracy?",
+    "eng_choices": [
+      "A. Unit testing of the forecasting algorithm",
+      "B. Load testing during peak sales periods",
+      "C. Sensitivity analysis on input variables",
+      "D. Historical testing with past sales data"
+    ],
+    "kor_q": "IS 감사인은 재고 수요를 예측하는 AI 시스템을 감사하고 있다. 이 시스템은 최근 주요 제품의 재고 부족(stock outage)을 예측하는 데 실패했다. 다음 중 감사인이 시스템의 정확성을 가장 잘 검증(validate)할 수 있는 감사 테스트는 무엇인가?",
+    "kor_choices": [
+      "A. 예측 알고리즘의 단위 테스트",
+      "B. 최고 매출 기간 동안의 부하 테스트",
+      "C. 입력 변수에 대한 민감도 분석",
+      "D. 과거 판매 데이터에 대한 히스토리컬 테스트"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 60,
+    "eng_q": "Which of the following BEST ensures that an AI system complies with user data ownership rights under privacy regulations?",
+    "eng_choices": [
+      "A. Applying data clustering techniques to anonymize data sets",
+      "B. Enforcing strict data retention policies to limit storage duration",
+      "C. Implementing a transparent data consent management process",
+      "D. Regularly conducting AI system performance testing for accuracy"
+    ],
+    "kor_q": "다음 중 AI 시스템이 개인 정보 보호 규정(privacy regulations)에 따른 **사용자 데이터 소유권(user data ownership rights)**을 준수하도록 가장 잘 보장하는 것은 무엇인가?",
+    "kor_choices": [
+      "A. 데이터 세트를 익명화하기 위해 데이터 클러스터링 기법을 적용하는 것",
+      "B. 저장 기간을 제한하기 위해 엄격한 데이터 보존 정책을 시행하는 것",
+      "C. 투명한 데이터 동의 관리 프로세스(data consent management process)를 구현하는 것",
+      "D. 정확성을 위해 AI 시스템 성능 테스트를 정기적으로 수행하는 것"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 61,
+    "eng_q": "An IS auditor is testing an AI model used for determining insurance premiums and eligibility. Which of the following is the MOST effective testing method to identify bias in algorithm outputs?",
+    "eng_choices": [
+      "A. Regression testing",
+      "B. Cross-cluster analysis",
+      "C. Disparate impact analysis",
+      "D. Predictive analytics"
+    ],
+    "kor_q": "IS 감사인이 보험료 및 자격 결정을 위해 사용되는 AI 모델을 테스트하고 있습니다. 다음 중 알고리즘 출력의 **편향성(bias)**을 식별하는 가장 효과적인 테스트 방법은 무엇입니까?",
+    "kor_choices": [
+      "A. 회귀 테스트 (Regression testing)",
+      "B. 교차 클러스터 분석 (Cross-cluster analysis)",
+      "C. 상이 영향 분석 (Disparate impact analysis)",
+      "D. 예측 분석 (Predictive analytics)"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 62,
+    "eng_q": "Which of the following would pose the GREATEST risk when reviewing AI acceptable use training content?",
+    "eng_choices": [
+      "A. The content does not cover the use of effective prompting.",
+      "B. The content does not cover the non-deterministic nature of AI.",
+      "C. The content does not cover AI model architectures.",
+      "D. The content does not cover required performance metrics."
+    ],
+    "kor_q": "다음 중 AI 수용 가능 사용 정책 교육 내용(AI acceptable use training content)을 검토할 때 가장 큰 위험을 초래하는 것은 무엇입니까?",
+    "kor_choices": [
+      "A. 효과적인 프롬프트 사용법을 다루지 않는 내용",
+      "B. AI의 **비결정론적 특성(non-deterministic nature)**을 다루지 않는 내용",
+      "C. AI 모델 아키텍처를 다루지 않는 내용",
+      "D. 필수 성능 지표를 다루지 않는 내용"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 63,
+    "eng_q": "Which of the following are the MOST appropriate stages in the AI life cycle for evaluating edge cases?",
+    "eng_choices": [
+      "A. Plan and design",
+      "B. Operate and monitor",
+      "C. Collect and process",
+      "D. Test and verify"
+    ],
+    "kor_q": "AI 수명 주기에서 엣지 케이스(edge cases)를 평가하는 가장 적절한 단계는 다음 중 무엇입니까?",
+    "kor_choices": [
+      "A. 계획 및 설계",
+      "B. 운영 및 모니터링",
+      "C. 데이터 수집 및 처리",
+      "D. 테스트 및 검증"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 64,
+    "eng_q": "Which role is BEST suited to define the implementation roadmaps for adopting AI solutions?",
+    "eng_choices": [
+      "A. Risk management committee",
+      "B. Steering committee",
+      "C. Product management",
+      "D. Internal audit"
+    ],
+    "kor_q": "AI 솔루션 도입을 위한 구현 로드맵(implementation roadmaps)을 정의하는 데 가장 적합한 역할은 다음 중 무엇입니까?",
+    "kor_choices": [
+      "A. 위험 관리 위원회",
+      "B. 운영 위원회(Steering committee)",
+      "C. 제품 관리",
+      "D. 내부 감사"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 65,
+    "eng_q": "An AI model predicts vehicle component failures using data collected at different frequencies and formats based on car type. Which of the following is the BEST course of action when evaluating data input requirements for the model?",
+    "eng_choices": [
+      "A. Standardize sensor data frequency and formats before model training.",
+      "B. Merge sensor data into a single data set regardless of format and frequency.",
+      "C. Train separate models for each car type to simplify preprocessing.",
+      "D. Prioritize the use of internally generated maintenance logs."
+    ],
+    "kor_q": "AI 모델이 차량 유형에 따라 서로 다른 빈도(frequencies) 및 형식(formats)으로 수집된 데이터를 사용하여 차량 구성 요소의 고장을 예측한다. 모델의 데이터 입력 요구 사항을 평가할 때 가장 좋은 조치는 다음 중 무엇인가?",
+    "kor_choices": [
+      "A. 모델 훈련 전에 센서 데이터 빈도와 형식을 표준화한다.",
+      "B. 형식 및 빈도에 관계없이 센서 데이터를 단일 데이터 세트로 병합한다.",
+      "C. 전처리(preprocessing)를 단순화하기 위해 차량 유형별로 별도의 모델을 훈련한다.",
+      "D. 내부적으로 생성된 유지보수 로그 사용을 우선순위로 둔다."
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 66,
+    "eng_q": "To confirm the fairness of AI model decisions, the BEST way to collect reliable evidence during an AI audit is by:",
+    "eng_choices": [
+      "A. Analyzing system metadata.",
+      "B. Testing the model with a curated sample data set.",
+      "C. Interviewing developers.",
+      "D. Observing the system's interactions with end users."
+    ],
+    "kor_q": "AI 모델 결정의 공정성(fairness)을 확인하기 위해, AI 감사 중에 신뢰할 수 있는 증거를 수집하는 가장 좋은 방법은 다음 중 무엇인가?",
+    "kor_choices": [
+      "A. 시스템 메타데이터를 분석하는 것.",
+      "B. 선별된 샘플 데이터 세트로 모델을 테스트하는 것.",
+      "C. 개발자를 인터뷰하는 것.",
+      "D. 최종 사용자와의 시스템 상호 작용을 관찰하는 것."
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 67,
+    "eng_q": "Which of the following controls helps mitigate the risk of competitors poisoning data utilized by a machine learning (ML) model performing sentiment analysis of product reviews?",
+    "eng_choices": [
+      "A. Peer reviewing code that acquires product reviews from social media posts",
+      "B. Hiring a marketing firm to text links to customers requesting product reviews for monetary compensation",
+      "C. Augmenting the unbalanced product review data set with the use of oversampling by the model developer",
+      "D. Requiring customers to authenticate access to their accounts prior to writing product reviews"
+    ],
+    "kor_q": "다음 중 제품 리뷰의 감성 분석을 수행하는 머신러닝(ML) 모델이 사용하는 데이터를 경쟁업체가 **오염시키는 위험(data poisoning)**을 완화하는 데 도움이 되는 통제는 무엇인가?",
+    "kor_choices": [
+      "A. 소셜 미디어 게시물에서 제품 리뷰를 수집하는 코드를 동료 검토하는 것",
+      "B. 금전적 보상을 대가로 제품 리뷰를 요청하는 문자 링크를 고객에게 보내기 위해 마케팅 회사를 고용하는",
+      "C. 모델 개발자가 오버샘플링(oversampling)을 사용하여 불균형한 제품 리뷰 데이터 세트를 보강하는 것",
+      "D. 고객이 제품 리뷰를 작성하기 전에 계정에 대한 액세스를 인증하도록 요구하는 것"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 68,
+    "eng_q": "An IS auditor is reviewing change documentation of an AI model. Which of the following would pose the GREATEST risk?",
+    "eng_choices": [
+      "A. Management has not tested the model.",
+      "B. Test results are not in a standardized format.",
+      "C. There is a low number of test scenarios.",
+      "D. The seed used for testing is not documented."
+    ],
+    "kor_q": "IS 감사인이 AI 모델의 변경 문서를 검토하고 있습니다. 다음 중 **가장 큰 위험(GREATEST risk)**을 초래하는 것은 무엇입니까?",
+    "kor_choices": [
+      "A. 경영진이 모델을 테스트하지 않았음",
+      "B. 테스트 결과가 표준화된 형식이 아님",
+      "C. 테스트 시나리오 수가 적음",
+      "D. 테스트에 사용된 시드(seed)가 문서화되지 않았음"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 69,
+    "eng_q": "Which of the following is the GREATEST risk associated with deploying an AI system with ineffective anomaly detection?",
+    "eng_choices": [
+      "A. Inconsistent AI system configuration management",
+      "B. Undetected data poisoning that impacts AI decision quality",
+      "C. Delayed incident response to AI model drift",
+      "D. Failure to comply with AI reporting standards"
+    ],
+    "kor_q": "다음 중 비효율적인 이상 징후 탐지 기능을 갖춘 AI 시스템을 배포하는 것과 관련된 **가장 큰 위험(GREATEST risk)**은 무엇입니까?",
+    "kor_choices": [
+      "A. 일관성 없는 AI 시스템 구성 관리",
+      "B. AI 결정 품질에 영향을 미치는 미탐지 데이터 포이즈닝",
+      "C. AI 모델 드리프트에 대한 지연된 사고 대응",
+      "D. AI 보고 표준 준수 실패"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 70,
+    "eng_q": "Which of the following is the BEST recommendation to mitigate excessive agency when implementing an AI system as a browser extension?",
+    "eng_choices": [
+      "A. Minimize browser extension functionality.",
+      "B. Remove user access to browser extensions.",
+      "C. Maximize browser extension functionality.",
+      "D. Use open-source browser extensions."
+    ],
+    "kor_q": "AI 시스템을 브라우저 확장 프로그램으로 구현할 때 **과도한 행위자성(excessive agency)**을 완화하기 위한 가장 좋은 권장 사항은 다음 중 무엇입니까?",
+    "kor_choices": [
+      "A. 브라우저 확장 프로그램 기능 최소화",
+      "B. 브라우저 확장 프로그램에 대한 사용자 액세스 제거",
+      "C. 브라우저 확장 프로그램 기능 최대화",
+      "D. 오픈 소스 브라우저 확장 프로그램 사용"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 71,
+    "eng_q": "A retail organization uses an AI model to analyze customers' purchase history in order to offer personalized discounts. Which of the following practices represents the MOST ethical use of customer data?",
+    "eng_choices": [
+      "A. Utilizing customer purchase data only after obtaining explicit consent and allowing customers to opt out",
+      "B. Retaining and analyzing all available customer data to ensure unbiased recommendations",
+      "C. Providing the public with access to review and audit the data set of collected customer information",
+      "D. Sharing customer purchase data with third-party vendors to improve advertising and communication"
+    ],
+    "kor_q": "한 소매 조직이 고객 구매 이력을 분석하여 개인화된 할인을 제공하는 AI 모델을 사용한다. 다음 중 고객 데이터의 가장 윤리적인 사용을 나타내는 관행은 무엇인가?",
+    "kor_choices": [
+      "A. 명시적 동의(explicit consent)를 얻은 후에만 고객 구매 데이터를 사용하고, 고객에게 거부(opt out)할 수",
+      "B. 편향되지 않은 권장 사항을 보장하기 위해 사용 가능한 모든 고객 데이터를 보존하고 분석하는 것",
+      "C. 수집된 고객 정보의 데이터 세트를 대중이 검토하고 감사할 수 있도록 제공하는 것",
+      "D. 광고 및 커뮤니케이션 개선을 위해 고객 구매 데이터를 제3자 공급업체와 공유하는 것"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 72,
+    "eng_q": "Which of the following is the MOST important reason to conduct regular threat modeling exercises for AI systems and data?",
+    "eng_choices": [
+      "A. To proactively identify potential vulnerabilities in AI systems",
+      "B. To assess the performance of AI algorithms",
+      "C. To comply with AI regulatory requirements",
+      "D. To prevent instances of AI model drift"
+    ],
+    "kor_q": "다음 중 AI 시스템과 데이터에 대해 정기적인 위협 모델링(threat modeling) 훈련을 수행하는 가장 중요한 이유는 무엇입니까?",
+    "kor_choices": [
+      "A. AI 시스템의 잠재적인 취약점을 사전에 식별하기 위해",
+      "B. AI 알고리즘의 성능을 평가하기 위해",
+      "C. AI 규제 요구 사항을 준수하기 위해",
+      "D. AI 모델 드리프트의 발생을 방지하기 위해"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 73,
+    "eng_q": "A healthcare organization uses data clustering to group patients by medical history for personalized treatment recommendations. Which of the following is the GREATEST privacy risk associated with this practice?",
+    "eng_choices": [
+      "A. The clustering requires more data, increasing the risk of a privacy breach.",
+      "B. Clustering increases the complexity of the model, making data harder to anonymize.",
+      "C. Irrelevant features in the data may result in inaccurate or biased treatments.",
+      "D. Clusters can reveal sensitive personal information depending on how the information is presented."
+    ],
+    "kor_q": "한 의료 조직이 환자 데이터를 군집화(clustering)하여 의료 기록별로 그룹화하고 맞춤형 치료 권장 사항을 제공한다. 다음 중 이 관행과 관련된 가장 큰 개인 정보 보호 위험은 무엇인가?",
+    "kor_choices": [
+      "A. 군집화에 더 많은 데이터가 필요하여 개인 정보 침해 위험이 증가한다.",
+      "B. 군집화가 모델의 복잡성을 증가시켜 데이터를 익명화하기 더 어렵게 만든다.",
+      "C. 데이터 내의 관련 없는 특징(features)으로 인해 부정확하거나 편향된 치료가 발생할 수 있다.",
+      "D. 정보가 제시되는 방식에 따라 군집(Clusters)이 민감한 개인 정보를 드러낼 수 있다."
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 74,
+    "eng_q": "An AI developer notices that the labeling guidelines changed during the project and asks an IS auditor for advice. Which of the following is the BEST recommendation to perform prior to retraining?",
+    "eng_choices": [
+      "A. Augment the model with additional layers to capture old and new labeling policies.",
+      "B. Increase class weights on recently labeled data only.",
+      "C. Train a larger model to absorb guideline variance.",
+      "D. Relabel stratified samples to estimate shift and adjust data sets accordingly."
+    ],
+    "kor_q": "AI 개발자가 프로젝트 중에 레이블링 지침이 변경되었음을 확인하고 IS 감사인에게 조언을 구한다. 재훈련 전에 수행해야 할 감사인의 가장 좋은 권장 사항은 무엇입니까?",
+    "kor_choices": [
+      "A. 이전 및 새로운 레이블링 정책을 포착하기 위해 모델에 추가 레이어를 보강한다.",
+      "B. 최근 레이블이 지정된 데이터에만 클래스 가중치를 증가시킨다.",
+      "C. 지침의 분산(variance)을 흡수하기 위해 더 큰 모델을 훈련시킨다.",
+      "D. **계층화된 샘플(stratified samples)**을 다시 레이블링하여 **변화(shift)**를 추정하고 데이터 세트를"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 75,
+    "eng_q": "Which of the following is the PRIMARY objective of AI governance?",
+    "eng_choices": [
+      "A. Implementing compliance and ethics controls for AI initiatives",
+      "B. Defining clear roles and responsibilities for AI development, use, and oversight",
+      "C. Ensuring controls over AI are designed well and operate effectively",
+      "D. Promoting a positive return on investment (ROI) from AI projects"
+    ],
+    "kor_q": "다음 중 AI 거버넌스(AI governance)의 **주요 목적(PRIMARY objective)**은 무엇인가?",
+    "kor_choices": [
+      "A. AI 이니셔티브에 대한 규정 준수 및 윤리 통제를 구현하는 것",
+      "B. AI 개발, 사용 및 감독에 대한 명확한 역할과 책임을 정의하는 것",
+      "C. AI에 대한 통제가 잘 설계되고 효과적으로 운영되도록 보장하는 것",
+      "D. AI 프로젝트에서 긍정적인 투자 수익률(ROI)을 촉진하는 것"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 76,
+    "eng_q": "Which of the following is MOST important to consider when deciding whether to implement an AI solution?",
+    "eng_choices": [
+      "A. The cost of AI implementation",
+      "B. The speed of AI implementation",
+      "C. The space required for AI hardware",
+      "D. The ethical implications of AI"
+    ],
+    "kor_q": "다음 중 AI 솔루션을 구현할지 여부를 결정할 때 가장 중요하게 고려해야 할 사항은 무엇입니까?",
+    "kor_choices": [
+      "A. AI 구현 비용",
+      "B. AI 구현 속도",
+      "C. AI 하드웨어에 필요한 공간",
+      "D. AI의 윤리적 함의"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 77,
+    "eng_q": "An organization deploys a complex AI model to support credit risk assessments. Stakeholders find the model' s output difficult to interpret. Which of the following BEST improves interpretability?",
+    "eng_choices": [
+      "A. Training stakeholders to interpret AI outputs",
+      "B. Implementing a rule-based system to validate the AI model's decisions",
+      "C. Developing documentation and visual tools explaining how the model generates outputs",
+      "D. Reducing the model's complexity"
+    ],
+    "kor_q": "한 조직이 신용 위험 평가를 지원하기 위해 복잡한 AI 모델을 배포하지만, 이해관계자들은 모델의 출력을 해석하기 어렵다고 느낀다. 다음 중 해석 가능성(interpretability)을 가장 잘 개선하는 것은 무엇입니까?",
+    "kor_choices": [
+      "A. AI 출력을 해석하도록 이해관계자들을 교육하는 것",
+      "B. AI 모델의 결정을 검증하기 위해 규칙 기반 시스템을 구현하는 것",
+      "C. 모델이 출력을 생성하는 방식을 설명하는 문서 및 시각적 도구를 개발하는 것",
+      "D. 모델의 복잡성을 감소시키는 것"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 78,
+    "eng_q": "Which of the following provides the BEST evidence that an organization's AI integration is aligned with its overall technology strategy?",
+    "eng_choices": [
+      "A. Key performance indicators (KPIs) have been defined for AI systems.",
+      "B. The organization has developed and socialized AI use policies.",
+      "C. Management promotes a culture of innovation.",
+      "D. The IT department includes many individual contributors with AI expertise."
+    ],
+    "kor_q": "다음 중 조직의 AI 통합이 전반적인 기술 전략과 일치함을 제공하는 가장 좋은 증거는 무엇입니까?",
+    "kor_choices": [
+      "A. AI 시스템에 대한 **핵심 성과 지표(KPIs)**가 정의되었다.",
+      "B. 조직이 AI 사용 정책을 개발하고 사회화했다.",
+      "C. 경영진이 혁신 문화를 장려한다.",
+      "D. IT 부서에 AI 전문 지식을 갖춘 개인 기여자가 많다."
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 79,
+    "eng_q": "An IS auditor is considering using a web-based AI tool to update an audit report. What should be the MOST important consideration before inputting the report?",
+    "eng_choices": [
+      "A. The AI tool alignment with organizational report formatting",
+      "B. Safeguard measures of the AI tool",
+      "C. Impact on the audit budget",
+      "D. Compliance with organizational data protection requirements"
+    ],
+    "kor_q": "IS 감사인이 웹 기반 AI 도구를 사용하여 감사 보고서를 업데이트하는 것을 고려하고 있습니다. 보고서를 입력하기 전에 가장 중요하게 고려해야 할 사항은 무엇입니까?",
+    "kor_choices": [
+      "A. 조직 보고서 형식과의 AI 도구 일치",
+      "B. AI 도구의 안전 장치 조치",
+      "C. 감사 예산에 미치는 영향",
+      "D. 조직 데이터 보호 요구 사항 준수"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 80,
+    "eng_q": "Which of the following is MOST important for an IS auditor to consider when identifying AI risk in a know your customer (KYC) application within a banking organization?",
+    "eng_choices": [
+      "A. Intellectual property leakage and invalidation",
+      "B. Benchmarking against peer organizations",
+      "C. Incident response plan",
+      "D. Business disruption and financial impact"
+    ],
+    "kor_q": "다음 중 IS 감사인이 은행 조직 내 KYC(고객 알기 제도) 애플리케이션의 AI 위험을 식별할 때 가장 중요하게 고려해야 할 사항은 무엇인가?",
+    "kor_choices": [
+      "A. 지적 재산권 유출 및 무효화",
+      "B. 동종 업계 조직과의 벤치마킹",
+      "C. 사고 대응 계획",
+      "D. 비즈니스 중단 및 재정적 영향"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 81,
+    "eng_q": "Which of the following considerations should be prioritized when using an AI tool to select a sample for conducting an audit of a financial institution's transaction processing system?",
+    "eng_choices": [
+      "A. The transparency of the sampling process",
+      "B. The ability to process large volumes of data",
+      "C. The speed of sample generation",
+      "D. The historical performance in previous audits"
+    ],
+    "kor_q": "AI 도구를 사용하여 금융 기관의 거래 처리 시스템 감사에 대한 표본을 선택할 때 우선순위를 두어야 하는 고려 사항은 다음 중 무엇입니까?",
+    "kor_choices": [
+      "A. 샘플링 프로세스의 투명성",
+      "B. 대규모 데이터 볼륨을 처리하는 능력",
+      "C. 샘플 생성 속도",
+      "D. 이전 감사에서의 역사적 성과"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 82,
+    "eng_q": "Which of the following is the GREATEST concern when an audit team relies on generative AI to create audit reports?",
+    "eng_choices": [
+      "A. The reports may be more likely to reflect outdated information.",
+      "B. The reports may contain misstatements resulting from hallucinations.",
+      "C. The reports may use inconsistent formatting from prior audit findings.",
+      "D. The reports may tend to use generic language for audit issues."
+    ],
+    "kor_q": "다음 중 감사팀이 감사 보고서를 작성하기 위해 생성형 AI에 의존할 때 **가장 큰 우려 사항(GREATEST concern)**은 무엇입니까?",
+    "kor_choices": [
+      "A. 보고서가 오래된 정보를 반영할 가능성이 더 높음",
+      "B. 보고서에 환각(hallucinations)으로 인한 **허위 진술(misstatements)**이 포함될 수 있음",
+      "C. 보고서가 이전 감사 결과와 일관되지 않은 형식(formatting)을 사용할 수 있음",
+      "D. 보고서가 감사 문제에 대해 일반적인 언어(generic language)를 사용하는 경향이 있음"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 83,
+    "eng_q": "A healthcare AI tool recommends treatments with high success rates but significant risk. The hospital prioritizes patient safety over innovation. What is the BEST course of action?",
+    "eng_choices": [
+      "A. Adjust the AI's parameters to align with the hospital's risk tolerance.",
+      "B. Discontinue using the AI tool and rely solely on doctor expertise.",
+      "C. Obtain patients' consent for the use of their data by the AI tool.",
+      "D. Use the AI tool only for low-risk situations."
+    ],
+    "kor_q": "한 의료 AI 도구가 높은 성공률을 가지지만 상당한 위험이 있는 치료법을 권장한다. 병원은 혁신보다 환자 안전을 우선순위로 둔다. 가장 좋은 조치는 무엇인가?",
+    "kor_choices": [
+      "A. 병원의 **위험 허용 한계(risk tolerance)**와 일치하도록 AI의 매개변수를 조정한다.",
+      "B. AI 도구 사용을 중단하고 오직 의사의 전문 지식에만 의존한다.",
+      "C. AI 도구의 데이터 사용에 대해 환자의 동의를 얻는다.",
+      "D. AI 도구를 저위험 상황에서만 사용한다."
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 84,
+    "eng_q": "An organization plans to share customer data collected through an AI system with third-party vendors. Which of the following BEST demonstrates compliance with data privacy principles?",
+    "eng_choices": [
+      "A. Including a statement about AI data sharing practices in the company's privacy policy",
+      "B. Obtaining expressed consent from customers before sharing their data",
+      "C. Communicating to customers about AI data sharing practices",
+      "D. Ensuring vendors implement adequate technical safeguards for data protection"
+    ],
+    "kor_q": "한 조직이 AI 시스템을 통해 수집된 고객 데이터를 제3자 공급업체와 공유할 계획이다. 다음 중 데이터 프라이버시 원칙 준수를 가장 잘 입증하는 것은 무엇인가?",
+    "kor_choices": [
+      "A. 회사 개인 정보 보호 정책에 AI 데이터 공유 관행에 대한 설명을 포함하는 것",
+      "B. 고객 데이터를 공유하기 전에 고객으로부터 **명시적 동의(expressed consent)**를 얻는 것",
+      "C. 고객에게 AI 데이터 공유 관행에 대해 소통하는 것",
+      "D. 공급업체가 데이터 보호를 위한 적절한 기술적 안전 장치를 구현하도록 보장하는 것"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 85,
+    "eng_q": "An IS auditor reviews an AI tool using K-means to cluster customers. One cluster shows very high spending but low product diversity. What should the auditor recommend?",
+    "eng_choices": [
+      "A. Document the algorithm failed because high spending customers did not exhibit high product diversity.",
+      "B. Treat the cluster as a potentially valid segment of loyal customers with limited product interest.",
+      "C. Increase the number of clusters to better capture variations in spending behavior.",
+      "D. Replace K-means clustering with a supervised learning model for more accurate analysis."
+    ],
+    "kor_q": "IS 감사인이 K-평균(K-means)을 사용하여 고객을 클러스터링하는 AI 도구를 검토합니다. 한 클러스터는 지출은 매우 높지만 제품 다양성이 낮습니다. 감사인은 무엇을 권장해야 합니까?",
+    "kor_choices": [
+      "A. 높은 지출 고객이 높은 제품 다양성을 보이지 않았으므로 알고리즘이 실패했다고 문서화",
+      "B. 제한된 제품 관심사를 가진 충성도 높은 고객의 잠재적으로 유효한 세그먼트로 처리",
+      "C. 지출 행동의 변화를 더 잘 포착하기 위해 클러스터 수 증가",
+      "D. 더 정확한 분석을 위해 K-평균 클러스터링을 지도 학습 모델로 대체"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 86,
+    "eng_q": "Which of the following is the GREATEST risk when training data is not separated into distinct training and testing sets?",
+    "eng_choices": [
+      "A. Overfitting",
+      "B. Model drift",
+      "C. Hallucinations",
+      "D. Underfitting"
+    ],
+    "kor_q": "학습 데이터가 별도의 학습 세트와 테스트 세트로 분리되지 않을 때 가장 큰 위험은 다음 중 무엇입니까?",
+    "kor_choices": [
+      "A. 과적합 (Overfitting)",
+      "B. 모델 드리프트 (Model drift)",
+      "C. 환각 (Hallucinations)",
+      "D. 과소적합 (Underfitting)"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 87,
+    "eng_q": "Which of the following is the MOST important reason to perform regular ethical reviews of AI systems?",
+    "eng_choices": [
+      "A. To improve the accuracy and performance of the systems",
+      "B. To align AI system development with organizational values and principles",
+      "C. To ensure the systems align with the preservation of individual rights",
+      "D. To identify and mitigate potential data drift within models"
+    ],
+    "kor_q": "다음 중 AI 시스템에 대한 정기적인 윤리적 검토를 수행하는 가장 중요한 이유는 무엇입니까?",
+    "kor_choices": [
+      "A. 시스템의 정확성과 성능을 향상시키기 위해",
+      "B. AI 시스템 개발을 조직의 가치 및 원칙과 일치시키기 위해",
+      "C. 시스템이 개인의 권리 보호와 일치하도록 보장하기 위해",
+      "D. 모델 내 잠재적인 데이터 드리프트를 식별하고 완화하기 위해"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 88,
+    "eng_q": "An IS auditor finds that an AI model's outputs are not being reviewed. Which of the following would BEST address this risk?",
+    "eng_choices": [
+      "A. A larger training dataset",
+      "B. A validation process for AI decisions",
+      "C. Regular AI model retraining",
+      "D. Prompt templates"
+    ],
+    "kor_q": "IS 감사인이 AI 모델의 출력이 검토되지 않고 있음을 확인했다. 다음 중 이 위험을 가장 잘 해결하는 것은 무엇입니까?",
+    "kor_choices": [
+      "A. 더 큰 학습 데이터 세트",
+      "B. AI 결정에 대한 검증 프로세스",
+      "C. 정기적인 AI 모델 재훈련",
+      "D. 프롬프트 템플릿"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 89,
+    "eng_q": "When auditing a machine learning (ML) solution, false positives can BEST be assessed by examining the level of:",
+    "eng_choices": [
+      "A. Precision",
+      "B. Completeness",
+      "C. Accuracy",
+      "D. Recall"
+    ],
+    "kor_q": "머신러닝(ML) 솔루션을 감사할 때, **오탐(false positives)**은 다음 중 어떤 수준을 검토함으로써 가장 잘 평가될 수 있는가?",
+    "kor_choices": [
+      "A. 정밀도 (Precision)",
+      "B. 완전성 (Completeness)",
+      "C. 정확도 (Accuracy)",
+      "D. 재현율 (Recall)"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 90,
+    "eng_q": "A digital bank utilizes an AI system to generate credit scores. Which of the following would BEST mitigate the risk of sudden and unexplained changes in a borrower's credit score?",
+    "eng_choices": [
+      "A. Ensuring the system is periodically reviewed and calibrated by human experts to maintain stability in",
+      "B. Using only data from the last six months to one year to avoid outdated information affecting the credit score",
+      "C. Allowing the AI to operate fully autonomously to prevent processing delays",
+      "D. Obtaining and validating the credit scores from third-party agencies to cross-check AI-generated results"
+    ],
+    "kor_q": "디지털 은행이 신용 점수를 생성하기 위해 AI 시스템을 활용한다. 다음 중 차용자의 신용 점수에 대한 갑작스럽고 설명할 수 없는 변화의 위험을 가장 잘 완화하는 것은 무엇인가?",
+    "kor_choices": [
+      "A. 시스템의 예측 안정성을 유지하기 위해 인간 전문가가 주기적으로 검토하고 조정하도록 보장하는 것",
+      "B. 오래된 정보가 신용 점수에 영향을 미치지 않도록 지난 6개월에서 1년 사이의 데이터만 사용하는 것",
+      "C. 처리 지연을 방지하기 위해 AI가 완전히 자율적으로 작동하도록 허용하는 것",
+      "D. AI가 생성한 결과를 교차 확인하기 위해 제3자 기관으로부터 신용 점수를 얻고 검증하는 것"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 91,
+    "eng_q": "An IS auditor is assessing the implementation of AI tools for evidence collection involving multiple data sources. Which of the following outcomes BEST indicates that AI-driven evidence collection has improved the audit process?",
+    "eng_choices": [
+      "A. Extended reporting timelines that allow for AI model retraining",
+      "B. Reduced time spent gathering data with fewer errors in evidence compilation",
+      "C. Elimination of human judgment in data and evidence analysis",
+      "D. Ability to rely on unstructured data with minimal cleansing"
+    ],
+    "kor_q": "IS 감사인이 여러 데이터 소스를 포함하는 증거 수집을 위한 AI 도구 구현을 평가하고 있습니다. 다음 중 AI 기반 증거 수집이 감사 프로세스를 개선했음을 가장 잘 나타내는 결과는 무엇입니까?",
+    "kor_choices": [
+      "A. AI 모델 재훈련을 허용하는 확장된 보고 기한",
+      "B. 데이터 수집에 소요되는 시간 감소 및 증거 편집 오류 감소",
+      "C. 데이터 및 증거 분석에서 인간의 판단 제거",
+      "D. 최소한의 정제로 비정형 데이터에 의존할 수 있는 능력"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 92,
+    "eng_q": "Which of the following techniques would be MOST effective as part of incident management procedures for a prompt injection attack?",
+    "eng_choices": [
+      "A. Fine-tune the AI model.",
+      "B. Scan inputs for code-like structure of text.",
+      "C. Deploy input validation to sanitize abuse prompts.",
+      "D. Monitor the prompts for excessive special characters."
+    ],
+    "kor_q": "다음 중 프롬프트 주입 공격(prompt injection attack)에 대한 사고 관리 절차의 일환으로 가장 효과적인 기술은 무엇입니까?",
+    "kor_choices": [
+      "A. AI 모델 미세 조정",
+      "B. 텍스트의 코드와 유사한 구조에 대해 입력 스캔",
+      "C. 악성 프롬프트를 정화하기 위해 입력 유효성 검사 배포",
+      "D. 과도한 특수 문자에 대해 프롬프트 모니터링"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 93,
+    "eng_q": "What should be done FIRST when an AI-powered chatbot starts giving incorrect financial advice after a backend API change?",
+    "eng_choices": [
+      "A. Push a patch to improve chatbot response speed.",
+      "B. Add more rules to override the model's output.",
+      "C. Retrain the model with historical and updated data.",
+      "D. Suspend the chatbot and assess the impact."
+    ],
+    "kor_q": "백엔드 API 변경 후 AI 기반 챗봇이 부정확한 금융 조언을 제공하기 시작할 때 가장 먼저 해야 할 조치는 무엇입니까?",
+    "kor_choices": [
+      "A. 챗봇 응답 속도를 개선하기 위해 패치를 푸시한다.",
+      "B. 모델의 출력을 재정의(override)하기 위해 더 많은 규칙을 추가한다.",
+      "C. 과거 및 업데이트된 데이터로 모델을 재훈련한다.",
+      "D. 챗봇을 중단하고 영향(impact)을 평가한다."
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 94,
+    "eng_q": "Which of the following is an IS auditor MOST likely to use in order to ensure an AI model has the ability to make correct predictions?",
+    "eng_choices": [
+      "A. Adversarial testing",
+      "B. Group analysis",
+      "C. Latency testing",
+      "D. Confusion matrix"
+    ],
+    "kor_q": "다음 중 AI 모델이 올바른 예측을 수행하는 능력을 갖추었는지 확인하기 위해 IS 감사인이 가장 사용할 가능성이 높은 것은 무엇입니까?",
+    "kor_choices": [
+      "A. 적대적 테스트 (Adversarial testing)",
+      "B. 그룹 분석 (Group analysis)",
+      "C. 지연 시간 테스트 (Latency testing)",
+      "D. 혼동 행렬 (Confusion matrix)"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 95,
+    "eng_q": "An organization has introduced an AI chat system where customers can enter their preferences and the system returns the best product selections. Which of the following is the BEST way to mitigate the risk of the system providing suggestions that may upset customers?",
+    "eng_choices": [
+      "A. Increase the volume of training data to ensure the data set is fair and impartial.",
+      "B. Perform testing of diverse scenarios to confirm outputs are within the acceptable range.",
+      "C. Implement continuous monitoring of AI servers to detect anomalies in technical performance.",
+      "D. Conduct threat analysis to identify unknown exposures."
+    ],
+    "kor_q": "한 조직이 고객이 선호도를 입력하면 시스템이 최고의 제품을 추천해주는 AI 채팅 시스템을 도입했습니다. 다음 중 시스템이 고객의 기분을 상하게 할 수 있는(upset customers) 추천을 제공할 위험을 가장 잘 완화하는 방법은 무엇입니까?",
+    "kor_choices": [
+      "A. 데이터 세트가 공정하고 공평하도록 훈련 데이터의 양을 늘리는 것.",
+      "B. 다양한 시나리오 테스트를 수행하여 출력물이 허용 가능한 범위 내에 있는지 확인하는 것.",
+      "C. 기술적 성능의 이상 징후를 탐지하기 위해 AI 서버에 대한 지속적인 모니터링을 구현하는 것.",
+      "D. 알려지지 않은 노출을 식별하기 위해 위협 분석을 수행하는 것."
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 96,
+    "eng_q": "An IS auditor is auditing a research agency's use of generative AI models for analyzing scientific data, which of the following is MOST critical to evaluate in order to prevent hallucinatory results and ensure the accuracy of outputs?",
+    "eng_choices": [
+      "A. The effectiveness of data anonymization processes that help preserve data quality",
+      "B. The algorithms for generative AI models designed to detect and correct data bias before processing",
+      "C. The frequency of data audits verifying the integrity and accuracy of inputs",
+      "D. The measures in place to ensure the appropriateness and relevance of input data for generative AI models"
+    ],
+    "kor_q": "IS 감사인이 과학 데이터를 분석하기 위해 생성형 AI 모델을 사용하는 연구 기관을 감사할 때, 환각 결과(hallucinatory results)를 방지하고 출력의 정확성을 보장하기 위해 평가해야 할 가장 중요한 것은 다음 중 무엇인가?",
+    "kor_choices": [
+      "A. 데이터 품질을 보존하는 데 도움이 되는 데이터 익명화 프로세스의 효율성",
+      "B. 처리 전에 데이터 편향을 감지하고 수정하도록 설계된 생성형 AI 모델의 알고리즘",
+      "C. 입력 데이터의 무결성과 정확성을 검증하는 데이터 감사의 빈도",
+      "D. 생성형 AI 모델에 대한 입력 데이터의 적절성과 관련성을 보장하기 위한 조치"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 97,
+    "eng_q": "Which of the following is the MOST important AI data governance method to protect privacy and data security?",
+    "eng_choices": [
+      "A. Using external data sources for AI training",
+      "B. Developing AI acceptable use policies",
+      "C. Optimizing AI model performance metrics",
+      "D. Implementing periodic monitoring"
+    ],
+    "kor_q": "다음 중 개인 정보 보호 및 데이터 보안을 보호하기 위한 가장 중요한 AI 데이터 거버넌스 방법은 무엇입니까?",
+    "kor_choices": [
+      "A. AI 학습을 위해 외부 데이터 소스 사용",
+      "B. AI 허용 사용 정책 개발",
+      "C. AI 모델 성능 지표 최적화",
+      "D. 주기적인 모니터링 구현"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 98,
+    "eng_q": "Which of the following will provide the BEST evidence to support the alignment of an AI model with an organization's business objectives?",
+    "eng_choices": [
+      "A. AI model vulnerability assessment",
+      "B. AI change management requests",
+      "C. AI model inventory",
+      "D. AI acceptable use policy"
+    ],
+    "kor_q": "다음 중 AI 모델이 조직의 비즈니스 목표와 일치함을 뒷받침하는 가장 좋은 증거를 제공하는 것은 무엇인가?",
+    "kor_choices": [
+      "A. AI 모델 취약성 평가",
+      "B. AI 변경 관리 요청",
+      "C. AI 모델 인벤토리",
+      "D. AI 수용 가능 사용 정책"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 99,
+    "eng_q": "Which of the following is MOST effective in analyzing unlabeled datasets to identify anomalies?",
+    "eng_choices": [
+      "A. Isolation forest",
+      "B. Principal component analysis",
+      "C. Z-score analysis",
+      "D. Supervised learning"
+    ],
+    "kor_q": "레이블이 지정되지 않은 데이터 세트를 분석하여 이상 징후를 식별하는 데 가장 효과적인 것은 다음 중 무엇입니까?",
+    "kor_choices": [
+      "A. 아이솔레이션 포레스트 (Isolation forest)",
+      "B. 주성분 분석 (Principal component analysis)",
+      "C. Z-점수 분석 (Z-score analysis)",
+      "D. 지도 학습 (Supervised learning)"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 100,
+    "eng_q": "An organization shares an AI model with external partners. One partner reports that sensitive data has been inadvertently exposed through the model's outputs. Which of the following is the IS auditor's BEST recommendation?",
+    "eng_choices": [
+      "A. Limit the model's outputs to anonymized results while investigating further.",
+      "B. Audit the data pipelines of all partners to identify the source of the leak.",
+      "C. Disable the shared model and notify partners of the potential breach.",
+      "D. Retrain the model immediately and implement privacy-preserving techniques."
+    ],
+    "kor_q": "한 조직이 외부 파트너와 AI 모델을 공유한다. 한 파트너가 모델의 출력을 통해 민감한 데이터가 의도치 않게 노출되었다고 보고한다. 다음 중 IS 감사인의 가장 좋은 권고는 무엇인가?",
+    "kor_choices": [
+      "A. 조사하는 동안 모델 출력을 익명화된 결과로 제한하는 것.",
+      "B. 유출 원인을 식별하기 위해 모든 파트너의 데이터 파이프라인을 감사하는 것.",
+      "C. 공유된 모델을 비활성화하고 잠재적인 침해에 대해 파트너에게 통지하는 것.",
+      "D. 모델을 즉시 재훈련하고 개인 정보 보호 기술을 구현하는 것."
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 101,
+    "eng_q": "An organization is using a large language model (LLM) to assist in evaluating loan applications, but the training data used is known to be incomplete. Which of the following is the GREATEST associated risk?",
+    "eng_choices": [
+      "A. Unfair loan decisions",
+      "B. Delays in loan approval",
+      "C. Reduced customer satisfaction",
+      "D. Increased manual processing of applications"
+    ],
+    "kor_q": "한 조직이 대규모 언어 모델(LLM)을 사용하여 대출 신청 평가를 지원하고 있지만, 사용된 학습 데이터가 불완전한 것으로 알려져 있습니다. 이와 관련된 가장 큰 위험은 다음 중 무엇입니까?",
+    "kor_choices": [
+      "A. 불공정한 대출 결정",
+      "B. 대출 승인 지연",
+      "C. 고객 만족도 감소",
+      "D. 신청서의 수동 처리 증가"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 102,
+    "eng_q": "An organization is using information gathered from customer accounts to train its AI chatbot. Which of the following is the GREATEST risk associated with this practice?",
+    "eng_choices": [
+      "A. Disclosure of personal information",
+      "B. AI bias",
+      "C. Transparency",
+      "D. AI model hallucinations"
+    ],
+    "kor_q": "한 조직이 고객 계정에서 수집한 정보를 사용하여 AI 챗봇을 학습시키고 있습니다. 이 관행과 관련된 가장 큰 위험은 다음 중 무엇입니까?",
+    "kor_choices": [
+      "A. 개인 정보 공개",
+      "B. AI 편향",
+      "C. 투명성",
+      "D. AI 모델 환각"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 103,
+    "eng_q": "An IS auditor is considering the integration of AI techniques into the audit sampling process. Which of the following BEST enables the auditor to identify high-risk transactions within large data sets for targeted sampling?",
+    "eng_choices": [
+      "A. Natural language processing (NLP)",
+      "B. Optical character recognition (OCR)",
+      "C. Rule-based analytics",
+      "D. Predictive analytics"
+    ],
+    "kor_q": "IS 감사인이 감사 표본 추출 프로세스에 AI 기술 통합을 고려하고 있습니다. 다음 중 대규모 데이터 세트 내에서 고위험 거래를 식별하여 **표적 샘플링(targeted sampling)**을 수행하는 데 감사인을 가장 잘 지원하는 것은 무엇입니까?",
+    "kor_choices": [
+      "A. 자연어 처리 (NLP)",
+      "B. 광학 문자 인식 (OCR)",
+      "C. 규칙 기반 분석",
+      "D. 예측 분석 (Predictive analytics)"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 104,
+    "eng_q": "An IS auditor notes that an AI model achieved significantly better results on training data than on test data. Which of the following problems with the model has the IS auditor identified?",
+    "eng_choices": [
+      "A. Underfitting",
+      "B. Overfitting",
+      "C. Generalization",
+      "D. Bias"
+    ],
+    "kor_q": "IS 감사인이 AI 모델이 테스트 데이터보다 훈련 데이터에서 현저하게 더 나은 결과를 얻었다는 점을 확인했다. 감사인이 식별한 모델의 문제점은 다음 중 무엇인가?",
+    "kor_choices": [
+      "A. 과소 적합 (Underfitting)",
+      "B. 과대 적합 (Overfitting)",
+      "C. 일반화 (Generalization)",
+      "D. 편향 (Bias)"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 105,
+    "eng_q": "In order to streamline operations, a bank has deployed an AI application to automatically detect and prevent further fraud on accounts. However, customers have voiced concerns that their usual transactions are being rejected. Which of the following is the MOST likely cause of the false positives?",
+    "eng_choices": [
+      "A. Consent is not properly managed.",
+      "B. Data versioning controls were not developed.",
+      "C. Compute scale training was not performed.",
+      "D. The hyperparameters are not optimized."
+    ],
+    "kor_q": "운영을 간소화하기 위해 한 은행이 계좌에 대한 추가 사기를 자동으로 탐지하고 방지하는 AI 애플리케이션을 배포했습니다. 그러나 고객들은 평소 거래가 거부되고 있다고 우려를 표명했습니다. 다음 중 **오탐(false positives)**의 가장 유력한 원인은 무엇입니까?",
+    "kor_choices": [
+      "A. 동의(Consent)가 제대로 관리되지 않았다.",
+      "B. 데이터 버전 관리 통제(Data versioning controls)가 개발되지 않았다.",
+      "C. 컴퓨팅 스케일 훈련(Compute scale training)이 수행되지 않았다.",
+      "D. 하이퍼파라미터(Hyperparameters)가 최적화되지 않았다."
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 106,
+    "eng_q": "When converting data categories before training an AI model, which of the following scenarios represents the GREATEST risk?",
+    "eng_choices": [
+      "A. One-hot encoding the data attribute car colors for the options red, blue, green, black, whit e",
+      "B. Creating dummy variables for the data attribute dog breed for the options labrador, terrier, beagle",
+      "C. One-hot encoding the data attribute customer rewards category for the options economy, business, first class",
+      "D. Creating dummy variables for the data attribute product flavor for the options vanilla, chocolate,strawberry, banana"
+    ],
+    "kor_q": "AI 모델을 훈련하기 전에 데이터 범주(categories)를 변환할 때, 다음 중 가장 큰 위험을 나타내는 시나리오는 무엇인가?",
+    "kor_choices": [
+      "A. '빨강, 파랑, 녹색, 검정, 흰색' 옵션에 대해 자동차 색상 데이터 속성을 원-핫 인코딩(One-hot encoding)하는 것",
+      "B. '래브라도, 테리어, 비글' 옵션에 대해 개 품종 데이터 속성을 더미 변수(dummy variables)로 생성하는 것",
+      "C. '이코노미, 비즈니스, 퍼스트 클래스' 옵션에 대해 고객 보상 범주 데이터 속성을 원-핫 인코딩하는 것",
+      "D. '바닐라, 초콜릿, 딸기, 바나나' 옵션에 대해 제품 맛 데이터 속성을 더미 변수로 생성하는 것"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 107,
+    "eng_q": "Which of the following types of AI can use unlabeled data sets to imitate human learning behavior?",
+    "eng_choices": [
+      "A. Supervised learning",
+      "B. Federated learning",
+      "C. Reinforcement learning",
+      "D. Unsupervised learning"
+    ],
+    "kor_q": "다음 중 레이블이 지정되지 않은 데이터 세트를 사용하여 인간의 학습 행동을 모방할 수 있는 AI 유형은 무엇입니까?",
+    "kor_choices": [
+      "A. 지도 학습",
+      "B. 연합 학습",
+      "C. 강화 학습",
+      "D. 비지도 학습"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 108,
+    "eng_q": "What is the MOST important reason government organizations should provide regular AI training programs for all staff?",
+    "eng_choices": [
+      "A. To minimize the cost of AI deployment",
+      "B. To ensure staff are up to date on ethical considerations",
+      "C. To allow staff to understand the tools available",
+      "D. To reduce learning using outdated information"
+    ],
+    "kor_q": "정부 기관이 모든 직원에게 정기적인 AI 교육 프로그램을 제공해야 하는 가장 중요한 이유는 무엇입니까?",
+    "kor_choices": [
+      "A. AI 배포 비용을 최소화하기 위해",
+      "B. 직원들이 윤리적 고려 사항에 대해 최신 정보를 얻도록 보장하기 위해",
+      "C. 직원들이 사용 가능한 도구를 이해하도록 허용하기 위해",
+      "D. 오래된 정보를 사용한 학습을 줄이기 위해"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 109,
+    "eng_q": "The PRIMARY objective of auditing AI systems is to:",
+    "eng_choices": [
+      "A. Identify biases and decision transparency.",
+      "B. Maximize system efficiency and throughput.",
+      "C. Optimize user experience and interface satisfaction.",
+      "D. Minimize algorithm latency and information storage impacts."
+    ],
+    "kor_q": "AI 시스템 감사의 주요 목적은 다음 중 무엇인가?",
+    "kor_choices": [
+      "A. 편향(biases) 및 결정 투명성(decision transparency)을 식별하는 것",
+      "B. 시스템 효율성 및 처리량(throughput)을 극대화하는 것",
+      "C. 사용자 경험 및 인터페이스 만족도를 최적화하는 것",
+      "D. 알고리즘 지연 시간 및 정보 저장 영향을 최소화하는 것"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 110,
+    "eng_q": "Which of the following initially provides assurance that the developer correctly interprets and identifies numerical data for balancing prior to inserting into the model?",
+    "eng_choices": [
+      "A. Data dictionary",
+      "B. Data computing library",
+      "C. Statistical summary",
+      "D. Confusion matrix"
+    ],
+    "kor_q": "모델에 삽입하기 전에 개발자가 균형 조정을 위한 숫자 데이터를 올바르게 해석하고 식별하는지 초기에 보장하는 것은 다음 중 무엇입니까?",
+    "kor_choices": [
+      "A. 데이터 사전 (Data dictionary)",
+      "B. 데이터 컴퓨팅 라이브러리",
+      "C. 통계적 요약",
+      "D. 혼동 행렬 (Confusion matrix)"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 111,
+    "eng_q": "An organization is evaluating change management practices for AI-based decision support models. Which of the following BEST demonstrates effective AI-focused change management?",
+    "eng_choices": [
+      "A. Engaging an independent expert to review the model's accuracy and precision on a quarterly basis",
+      "B. Assigning a single data science team member to adjust the model in order to establish accountability",
+      "C. Documenting model updates and retraining sessions to ensure traceability",
+      "D. Deploying two separate copies of the model after each adjustment to compare results"
+    ],
+    "kor_q": "한 조직이 AI 기반 의사 결정 지원 모델에 대한 변경 관리 관행을 평가하고 있다. 다음 중 AI에 초점을 맞춘 효과적인 변경 관리(change management)를 가장 잘 보여주는 것은 무엇인가?",
+    "kor_choices": [
+      "A. 분기별로 모델의 정확성과 정밀도를 검토하기 위해 독립적인 전문가를 참여시키는 것",
+      "B. 책임 소재를 확립하기 위해 단일 데이터 과학 팀원에게 모델 조정을 할당하는 것",
+      "C. 추적성(traceability)을 보장하기 위해 모델 업데이트 및 재훈련 세션을 문서화하는 것",
+      "D. 결과를 비교하기 위해 조정 후 모델의 두 복사본을 배포하는 것"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 112,
+    "eng_q": "When an IS auditor is reviewing results from an AI system, which of the following would cause the GREATEST risk?",
+    "eng_choices": [
+      "A. Inability to identify where an AI system is housed",
+      "B. System output not being checked for inconsistencies",
+      "C. Cascading failures of AI system outputs",
+      "D. Difficulty of documenting AI algorithm processes"
+    ],
+    "kor_q": "IS 감사인이 AI 시스템의 결과를 검토할 때, 다음 중 가장 큰 위험을 야기하는 것은 무엇인가?",
+    "kor_choices": [
+      "A. AI 시스템이 어디에 위치하는지 식별할 수 없는 것",
+      "B. 시스템 출력의 일관성(inconsistencies)이 확인되지 않는 것",
+      "C. AI 시스템 출력의 연쇄적 오류(cascading failures)",
+      "D. AI 알고리즘 프로세스를 문서화하기 어려운 것"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 113,
+    "eng_q": "Which of the following is the MOST important reason for applying regular software updates to AI systems operating in high-risk environments?",
+    "eng_choices": [
+      "A. To safeguard the systems against AI-powered zero-day exploits",
+      "B. To accelerate model training cycles and enhance processing speed",
+      "C. To reduce the need for human oversight of model outputs",
+      "D. To address vulnerabilities and reduce the risk of output integrity attacks"
+    ],
+    "kor_q": "고위험 환경에서 운영되는 AI 시스템에 정기적인 소프트웨어 업데이트를 적용하는 가장 중요한 이유는 다음 중 무엇입니까?",
+    "kor_choices": [
+      "A. AI 기반 제로데이 익스플로잇으로부터 시스템을 보호하기 위해",
+      "B. 모델 학습 주기를 가속화하고 처리 속도를 향상시키기 위해",
+      "C. 모델 출력에 대한 인간 감독의 필요성을 줄이기 위해",
+      "D. 취약점을 해결하고 출력 무결성 공격의 위험을 줄이기 위해"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 114,
+    "eng_q": "Which of the following should be applied to an AI system but are not typically used in traditional systems?",
+    "eng_choices": [
+      "A. Controls to protect data privacy",
+      "B. Controls to monitor data poisoning",
+      "C. Controls to prevent data exfiltration",
+      "D. Controls to manage data governance"
+    ],
+    "kor_q": "다음 중 AI 시스템에 적용되어야 하지만 일반적으로 전통적인 시스템에는 사용되지 않는 것은 무엇입니까?",
+    "kor_choices": [
+      "A. 데이터 개인 정보 보호를 위한 통제",
+      "B. 데이터 중독(data poisoning) 모니터링 통제",
+      "C. 데이터 반출을 방지하기 위한 통제",
+      "D. 데이터 거버넌스를 관리하기 위한 통제"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 115,
+    "eng_q": "An IS auditor is reviewing an AI application that uses customer data to refine the organization's marketing outreach strategies. Which of the following should be the auditor's PRIMARY focus during this review?",
+    "eng_choices": [
+      "A. Alignment with organizational AI strategies",
+      "B. Access control design and effectiveness",
+      "C. Compliance with applicable privacy regulations",
+      "D. Escalation protocols for sensitive data breaches"
+    ],
+    "kor_q": "IS 감사인이 고객 데이터를 사용하여 조직의 마케팅 아웃리치 전략을 개선하는 AI 애플리케이션을 검토하고 있습니다. 이 검토에서 감사인의 **주된 초점(PRIMARY focus)**은 다음 중 무엇입니까?",
+    "kor_choices": [
+      "A. 조직 AI 전략과의 연계",
+      "B. 접근 통제 설계 및 효과",
+      "C. 적용 가능한 개인 정보 보호 규정 준수",
+      "D. 민감한 데이터 침해에 대한 에스컬레이션 프로토콜"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 116,
+    "eng_q": "The PRIMARY purpose of utilizing neural networks in AI is to:",
+    "eng_choices": [
+      "A. Improve the user interface.",
+      "B. Increase computational power.",
+      "C. Mimic human decision making.",
+      "D. Minimize maintenance costs."
+    ],
+    "kor_q": "다음 중 AI에서 신경망(neural networks)을 활용하는 주요 목적은 무엇인가?",
+    "kor_choices": [
+      "A. 사용자 인터페이스를 개선하는 것.",
+      "B. 계산 능력을 증가시키는 것.",
+      "C. 인간의 의사 결정을 모방하는 것.",
+      "D. 유지보수 비용을 최소화하는 것."
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 117,
+    "eng_q": "An IS auditor identifies that an AI model occasionally invents nonexistent medical test results. Which of the following recommendations would BEST mitigate this risk?",
+    "eng_choices": [
+      "A. Decreasing the top-p sampling",
+      "B. Increasing the model context",
+      "C. Increasing the temperature",
+      "D. Enabling frequency penalties on rare words"
+    ],
+    "kor_q": "IS 감사인이 AI 모델이 때때로 존재하지 않는 의료 테스트 결과를 **만들어낸다(invents)**는 것을 확인합니다. 다음 중 이 위험을 가장 잘 완화하는 권장 사항은 무엇입니까?",
+    "kor_choices": [
+      "A. Top-p 샘플링을 감소시키는 것",
+      "B. 모델 컨텍스트를 증가시키는 것",
+      "C. 온도(temperature)를 증가시키는 것",
+      "D. 희귀 단어에 대한 빈도 페널티를 활성화하는 것"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 118,
+    "eng_q": "During an audit of an investment organization's AI-powered software, an IS auditor identifies a potential security risk. What is the GREATEST risk associated with staff exfiltrating organizational data to a generative AI tool?",
+    "eng_choices": [
+      "A. Data contamination due to biased AI model outputs",
+      "B. Unauthorized data disclosure",
+      "C. Potential business disruptions",
+      "D. Excessive reliance on AI-generated insights"
+    ],
+    "kor_q": "투자 조직의 AI 기반 소프트웨어에 대한 감사 중, IS 감사인이 잠재적인 보안 위험을 식별했다. 직원이 조직 데이터를 생성형 AI 도구로 **유출(exfiltrating)**하는 것과 관련된 가장 큰 위험은 무엇인가?",
+    "kor_choices": [
+      "A. 편향된 AI 모델 출력으로 인한 데이터 오염",
+      "B. 무단 데이터 유출(Unauthorized data disclosure)",
+      "C. 잠재적인 비즈니스 중단",
+      "D. AI 생성 통찰력에 대한 과도한 의존"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 119,
+    "eng_q": "Which of the following testing techniques would BEST validate whether an organization's data governance program effectively ensures data quality and integrity for AI model training and deployment?",
+    "eng_choices": [
+      "A. Performing a business impact analysis (BIA) to assess the consequences of AI model failure",
+      "B. Reviewing the organization's AI software development life cycle documentation",
+      "C. Conducting a penetration test to identify vulnerabilities in the model",
+      "D. Assessing data lineage to verify the traceability of data sources"
+    ],
+    "kor_q": "다음 중 조직의 데이터 거버넌스 프로그램이 AI 모델 훈련 및 배포를 위한 데이터 품질 및 무결성을 효과적으로 보장하는지 가장 잘 검증하는 테스트 기법은 무엇입니까?",
+    "kor_choices": [
+      "A. AI 모델 실패의 결과를 평가하기 위해 비즈니스 영향 분석(BIA)을 수행하는 것",
+      "B. 조직의 AI 소프트웨어 개발 수명 주기 문서를 검토하는 것",
+      "C. 모델의 취약점을 식별하기 위해 침투 테스트를 수행하는 것",
+      "D. 데이터 소스의 추적성(traceability)을 검증하기 위해 데이터 계보(data lineage)를 평가하는 것"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 120,
+    "eng_q": "Which of the following should be an IS auditor's GREATEST concern when reviewing an anomaly detection process implemented for a high-risk AI system?",
+    "eng_choices": [
+      "A. Failure to identify anomalies that can bias training data",
+      "B. Lack of regular quality reviews for training data",
+      "C. Infrequent updates to anomaly detection algorithms",
+      "D. Inadequate staff training on the use of the system"
+    ],
+    "kor_q": "고위험 AI 시스템에 대해 구현된 이상 징후 탐지 프로세스를 검토할 때 IS 감사인의 가장 큰 우려 사항은 다음 중 무엇입니까?",
+    "kor_choices": [
+      "A. 학습 데이터를 편향되게 만들 수 있는 이상 징후를 식별하지 못함",
+      "B. 학습 데이터에 대한 정기적인 품질 검토 부족",
+      "C. 이상 징후 탐지 알고리즘의 업데이트 빈도 부족",
+      "D. 시스템 사용에 대한 직원 교육 부족"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 121,
+    "eng_q": "The PRIMARY purpose of maintaining an audit trail in AI systems is to:",
+    "eng_choices": [
+      "A. Facilitate transparency and traceability of decisions.",
+      "B. Analyze model accuracy and fairness.",
+      "C. Measure computational efficiency.",
+      "D. Ensure compliance with regulatory standards for AI."
+    ],
+    "kor_q": "AI 시스템에서 감사 추적(audit trail)을 유지하는 주된 목적은 다음 중 무엇인가?",
+    "kor_choices": [
+      "A. 결정의 투명성(transparency)과 추적성(traceability)을 용이하게 한다.",
+      "B. 모델의 정확성과 공정성을 분석한다.",
+      "C. 계산 효율성(computational efficiency)을 측정한다.",
+      "D. AI에 대한 규제 표준 준수를 보장한다."
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 122,
+    "eng_q": "Which of the following is the GREATEST risk of using AI to generate audit reports?",
+    "eng_choices": [
+      "A. The AI system uses inconsistent formatting across audit reports.",
+      "B. The AI system misrepresents control effectiveness.",
+      "C. The AI system cannot integrate with management dashboard tools.",
+      "D. The AI system is not able to include historical audit findings."
+    ],
+    "kor_q": "AI를 사용하여 감사 보고서를 생성하는 것의 가장 큰 위험은 다음 중 무엇입니까?",
+    "kor_choices": [
+      "A. AI 시스템이 감사 보고서 전반에 걸쳐 일관되지 않은 형식을 사용함",
+      "B. AI 시스템이 통제 효과를 잘못 표현함",
+      "C. AI 시스템이 경영진 대시보드 도구와 통합할 수 없음",
+      "D. AI 시스템이 과거 감사 결과를 포함할 수 없음"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 123,
+    "eng_q": "An IS auditor is planning an audit of an AI medical prognosis system. Which of the following is the BEST way to test model transparency?",
+    "eng_choices": [
+      "A. Document diagnostic tools for stress tests",
+      "B. Build clinical integration workflows",
+      "C. Design output assessments for recognized healthcare standards",
+      "D. Use the SHapley Additive exPlanations (SHAP) method"
+    ],
+    "kor_q": "IS 감사인이 AI 의료 예후(prognosis) 시스템에 대한 감사를 계획하고 있습니다. 다음 중 모델 투명성을 테스트하는 가장 좋은 방법은 무엇입니까?",
+    "kor_choices": [
+      "A. 스트레스 테스트를 위한 진단 도구를 문서화하는 것",
+      "B. 임상 통합 워크플로우를 구축하는 것",
+      "C. 인정된 의료 표준에 대한 결과 평가를 설계하는 것",
+      "D. SHapley Additive exPlanations (SHAP) 방법을 사용하는 것"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 124,
+    "eng_q": "Which of the following is the GREATEST risk associated with the use of AI coding tools by software developers?",
+    "eng_choices": [
+      "A. Excessive reliance on AI tools to accomplish routine development tasks",
+      "B. Increased likelihood of human biases in code",
+      "C. Introduction of security vulnerabilities by AI tools",
+      "D. Difficulty in training developers due to the complexity of AI tools"
+    ],
+    "kor_q": "다음 중 소프트웨어 개발자가 AI 코딩 도구를 사용하는 것과 관련된 가장 큰 위험은 무엇입니까?",
+    "kor_choices": [
+      "A. 일상적인 개발 작업을 수행하기 위해 AI 도구에 과도하게 의존하는 것",
+      "B. 코드에 인간의 편향성(human biases)이 증가할 가능성",
+      "C. AI 도구에 의한 보안 취약점(security vulnerabilities) 도입",
+      "D. AI 도구의 복잡성으로 인한 개발자 교육의 어려움"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 125,
+    "eng_q": "Which of the following techniques BEST assesses an AI model's ability to generalize to new data?",
+    "eng_choices": [
+      "A. Failure mode effects analysis",
+      "B. Model component unit testing",
+      "C. K-fold cross validation",
+      "D. Metamorphic testing"
+    ],
+    "kor_q": "다음 중 AI 모델이 새로운 데이터에 일반화(generalize)하는 능력을 가장 잘 평가하는 기술은 무엇입니까?",
+    "kor_choices": [
+      "A. 고장 모드 영향 분석",
+      "B. 모델 구성 요소 단위 테스트",
+      "C. K-겹 교차 검증 (K-fold cross validation)",
+      "D. 변성 테스트"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 126,
+    "eng_q": "An AI tool is being implemented for a regional healthcare organization. Which of the following training methods BEST ensures the AI output does not reveal whether someone's personal data was used?",
+    "eng_choices": [
+      "A. Supervised learning with labeled patient records",
+      "B. Data augmentation during training to improve privacy",
+      "C. Differential privacy applied during model training",
+      "D. Transfer learning using public health data sets"
+    ],
+    "kor_q": "지역 의료 기관을 위해 AI 도구가 구현되고 있습니다. 다음 중 AI 출력이 특정 개인의 개인 데이터가 사용되었는지 여부를 드러내지 않도록 가장 잘 보장하는 학습 방법은 무엇입니까?",
+    "kor_choices": [
+      "A. 레이블이 지정된 환자 기록을 사용한 지도 학습",
+      "B. 개인 정보 보호를 개선하기 위해 학습 중 데이터 증강",
+      "C. 모델 학습 중 차분 개인 정보 보호(Differential privacy) 적용",
+      "D. 공중 보건 데이터 세트를 사용한 전이 학습"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 127,
+    "eng_q": "An IS auditor uses an internally developed generative AI tool to prepare a status update for audit stakeholders. Which of the following is the auditor's MOST appropriate course of action?",
+    "eng_choices": [
+      "A. Compare results with a publicly available generative AI tool to ensure outputs are similar.",
+      "B. Assess whether the information provided is complete and accurate.",
+      "C. Regenerate the results to ensure similar outputs are provided.",
+      "D. Share and review the results with management."
+    ],
+    "kor_q": "IS 감사인이 내부적으로 개발된 생성형 AI 도구를 사용하여 감사 이해관계자에게 상황 업데이트를 준비한다. 다음 중 감사인의 가장 적절한 조치는 무엇인가?",
+    "kor_choices": [
+      "A. 공개적으로 사용 가능한 생성형 AI 도구와 결과를 비교하여 출력물이 유사한지 확인한다.",
+      "B. 제공된 정보가 완전하고 정확한지 평가한다.",
+      "C. 유사한 출력물이 제공되도록 결과를 재생성한다.",
+      "D. 경영진과 결과를 공유하고 검토한다."
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 128,
+    "eng_q": "An organization uses an AI-powered tool to detect and respond to cybersecurity threats in real time. An IS auditor finds that the tool produces excessive false positives, increasing the workload of the security team. Which of the following techniques should the auditor recommend to BEST evaluate the tool's effectiveness in managing this issue?",
+    "eng_choices": [
+      "A. Use a log analysis tool to examine the types and frequency of alerts generated.",
+      "B. Implement a benchmarking tool to compare the system's alerting capability with industry standards.",
+      "C. Conduct penetration testing to assess the system's ability to detect genuine threats.",
+      "D. Deploy a machine learning (ML) validation tool to increase the model's accuracy and performance."
+    ],
+    "kor_q": "한 조직이 사이버 보안 위협을 실시간으로 탐지하고 대응하기 위해 AI 기반 도구를 사용한다. IS 감사인은 이 도구가 **과도한 오탐(false positives)**을 생성하여 보안 팀의 업무량을 증가시킨다는 것을 확인했다. 감사인은 이 문제를 관리하는 데 있어 도구의 효과성을 가장 잘 평가하기 위해 다음 중 어떤 기법을 권장해야 하는가?",
+    "kor_choices": [
+      "A. 생성된 경고의 유형과 빈도를 검토하기 위해 로그 분석 도구를 사용한다.",
+      "B. 시스템의 경고 생성 능력을 산업 표준과 비교하기 위해 벤치마킹 도구를 구현한다.",
+      "C. 실제 위협을 탐지하는 시스템 능력을 평가하기 위해 침투 테스트를 수행한다.",
+      "D. 모델의 정확성(accuracy)과 성능을 높이기 위해 머신러닝(ML) 검증 도구를 배포한다."
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 129,
+    "eng_q": "Which metric should an IS auditor review to evaluate issues with data collection that could impact AI model training?",
+    "eng_choices": [
+      "A. Percentage of epochs used",
+      "B. Percentage of missing values",
+      "C. Percentage of data in training dataset",
+      "D. Percentage of true positives on confusion matrix"
+    ],
+    "kor_q": "AI 모델 학습에 영향을 미칠 수 있는 데이터 수집 문제를 평가하기 위해 IS 감사인이 검토해야 하는 지표는 무엇입니까?",
+    "kor_choices": [
+      "A. 사용된 에포크(epochs) 비율",
+      "B. 누락된 값(missing values) 비율",
+      "C. 학습 데이터 세트의 데이터 비율",
+      "D. 혼동 행렬의 참 양성(true positives) 비율"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 130,
+    "eng_q": "The BEST way to prevent sensitive information disclosure by large language model (LLM) chatbots is through:",
+    "eng_choices": [
+      "A. Manual monitoring",
+      "B. Access controls",
+      "C. Data sanitization",
+      "D. Data masking"
+    ],
+    "kor_q": "대규모 언어 모델(LLM) 챗봇에 의한 민감 정보 유출을 방지하는 가장 좋은 방법은 다음 중 무엇인가?",
+    "kor_choices": [
+      "A. 수동 모니터링",
+      "B. 접근 통제",
+      "C. 데이터 정화",
+      "D. 데이터 마스킹"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 131,
+    "eng_q": "During a risk assessment for an AI system, data drift was identified as a key risk. Which of the following is the BEST course of action?",
+    "eng_choices": [
+      "A. Document the risk and implement continuous monitoring.",
+      "B. Retrain the model immediately using the same data set.",
+      "C. Archive the training data and proceed with deployment.",
+      "D. Disable the AI system until risk is eliminated."
+    ],
+    "kor_q": "AI 시스템에 대한 위험 평가 중에 **데이터 드리프트(data drift)**가 주요 위험으로 식별되었습니다. 다음 중 가장 좋은 조치는 무엇입니까?",
+    "kor_choices": [
+      "A. 위험을 문서화하고 지속적인 모니터링을 구현한다.",
+      "B. 동일한 데이터 세트를 사용하여 모델을 즉시 재훈련한다.",
+      "C. 훈련 데이터를 보관하고 배포를 진행한다.",
+      "D. 위험이 제거될 때까지 AI 시스템을 비활성화한다."
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 132,
+    "eng_q": "Which of the following is the MOST important course of action for an organization prior to allowing end users to utilize an AI tool?",
+    "eng_choices": [
+      "A. Develop an AI policy with guidelines on appropriate use.",
+      "B. Determine the impact to the disaster recovery plan (DRP).",
+      "C. Implement baseline performance metrics.",
+      "D. Ensure a cybersecurity insurance clause is in place to include the use of AI."
+    ],
+    "kor_q": "다음 중 조직이 최종 사용자가 AI 도구를 사용하도록 허용하기 전에 취해야 할 가장 중요한 조치는 무엇인가?",
+    "kor_choices": [
+      "A. 적절한 사용에 대한 지침이 포함된 AI 정책을 개발하는 것",
+      "B. 재해 복구 계획(DRP)에 미치는 영향을 결정하는 것",
+      "C. 기본 성능 지표(baseline performance metrics)를 구현하는 것",
+      "D. AI 사용을 포함하도록 사이버 보안 보험 조항을 마련하는 것"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 133,
+    "eng_q": "An IS auditor for a veterinary clinic was informed that the dog breed categorical variable is necessary for the predictive model. Which of the following introduces the MOST risk?",
+    "eng_choices": [
+      "A. Data scaling was not utilized.",
+      "B. Clustering was not utilized.",
+      "C. Ordinal label encoding was utilized.",
+      "D. One-hot encoding was utilized."
+    ],
+    "kor_q": "수의과 클리닉의 IS 감사인이 예측 모델에 개 품종 범주형 변수가 필요하다는 정보를 받았습니다. 다음 중 가장 큰 위험을 초래하는 것은 무엇입니까?",
+    "kor_choices": [
+      "A. 데이터 스케일링이 사용되지 않음",
+      "B. 클러스터링이 사용되지 않음",
+      "C. 순서형 레이블 인코딩(Ordinal label encoding)이 사용됨",
+      "D. 원-핫 인코딩(One-hot encoding)이 사용됨"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 134,
+    "eng_q": "Which of the following is the BEST use of AI to audit relationships for conflicts of interest or collusion?",
+    "eng_choices": [
+      "A. Correlation matrix",
+      "B. Time series analysis",
+      "C. Graph analytics",
+      "D. Monte Carlo simulation"
+    ],
+    "kor_q": "다음 중 이해 상충(conflicts of interest) 또는 공모(collusion) 관계를 감사하기 위한 AI의 가장 좋은 활용은 무엇입니까?",
+    "kor_choices": [
+      "A. 상관 행렬(Correlation matrix)",
+      "B. 시계열 분석(Time series analysis)",
+      "C. 그래프 분석(Graph analytics)",
+      "D. 몬테카를로 시뮬레이션(Monte Carlo simulation)"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 135,
+    "eng_q": "A car rental company is developing an AI system to dynamically adjust rental pricing based on demand, location, and customer profiles. Which of the following is the MOST important reason to conduct specific testing during development?",
+    "eng_choices": [
+      "A. To ensure the model's pricing logic aligns with business strategy",
+      "B. To ensure the system integrates seamlessly with legacy booking platforms",
+      "C. To confirm that the AI system can handle high volumes of customer queries",
+      "D. To verify that pricing decisions do not result in discriminatory outcomes"
+    ],
+    "kor_q": "자동차 렌탈 회사가 수요, 위치 및 고객 프로필을 기반으로 렌탈 가격을 동적으로 조정하는 AI 시스템을 개발하고 있습니다. 개발 중에 특정 테스트를 수행해야 하는 가장 중요한 이유는 다음 중 무엇입니까?",
+    "kor_choices": [
+      "A. 모델의 가격 책정 논리가 비즈니스 전략과 일치하는지 확인하기 위해",
+      "B. 시스템이 레거시 예약 플랫폼과 원활하게 통합되는지 확인하기 위해",
+      "C. AI 시스템이 대량의 고객 쿼리를 처리할 수 있는지 확인하기 위해",
+      "D. 가격 결정이 차별적인 결과로 이어지지 않는지 확인하기 위해"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 136,
+    "eng_q": "A newly deployed fraud detection model is misclassifying transactions due to inconsistent formatting in the data stream. What is the BEST recommendation?",
+    "eng_choices": [
+      "A. Define and document the technical specifications for incoming data",
+      "B. Enable real-time monitoring of transaction volumes",
+      "C. Train staff on fraud patterns and alert handling",
+      "D. Increase model complexity to handle more input types"
+    ],
+    "kor_q": "새롭게 배포된 사기 탐지 모델이 데이터 스트림의 일관성 없는 형식(inconsistent formatting) 때문에 거래를 잘못 분류하고 있습니다. 다음 중 가장 좋은 권장 사항은 무엇입니까?",
+    "kor_choices": [
+      "A. 수신되는 데이터에 대한 기술 사양을 정의하고 문서화한다.",
+      "B. 거래량에 대한 실시간 모니터링을 활성화한다.",
+      "C. 사기 패턴 및 경고 처리에 대해 직원을 교육한다.",
+      "D. 더 많은 입력 유형을 처리하도록 모델 복잡성을 증가시킨다."
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 137,
+    "eng_q": "Which of the following do supervised AI learning models PRIMARILY use to train algorithms?",
+    "eng_choices": [
+      "A. Unlabeled data sets",
+      "B. Clustered data sets",
+      "C. Labeled data sets",
+      "D. Randomized data sets"
+    ],
+    "kor_q": "다음 중 지도 학습(supervised) AI 학습 모델이 알고리즘 훈련을 위해 주로(PRIMARILY) 사용하는 것은 무엇인가?",
+    "kor_choices": [
+      "A. 레이블링되지 않은 데이터 세트",
+      "B. 군집화된 데이터 세트",
+      "C. 레이블링된 데이터 세트",
+      "D. 무작위 데이터 세트"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 138,
+    "eng_q": "An IS auditor reviewing documentation for an AI model notes that the modeler utilized a K-means clustering algorithm, which clusters data into categories for correlations and analysis. Which of the following is the MOST important risk for the auditor to consider?",
+    "eng_choices": [
+      "A. K-means clustering is not a common data clustering method due to its complexity and difficulty categorizing data correctly.",
+      "B. K-means clustering requires the modeler to supervise the learning analysis, which can introduce bias.",
+      "C. K-means clustering algorithms are significantly sensitive to outliers and dependent on the similarity of units of measure.",
+      "D. K-means clustering determines the number of clusters for the modeler without supervision."
+    ],
+    "kor_q": "IS 감사인이 AI 모델 문서화를 검토하던 중, 모델 개발자가 상관관계와 분석을 위해 데이터를 범주로 클러스터링하는 K-평균 군집화(K-means clustering) 알고리즘을 사용했음을 확인했다. 다음 중 감사인이 고려해야 할 가장 중요한 위험은 무엇인가?",
+    "kor_choices": [
+      "A. K-평균 군집화는 복잡성 및 데이터의 정확한 범주화 어려움으로 인해 일반적인 데이터 군집화 방법이 아니다.",
+      "B. K-평균 군집화는 모델 개발자가 학습 분석을 감독해야 하므로 편향을 도입할 수 있다.",
+      "C. K-평균 군집화 알고리즘은 이상치(outliers)에 현저하게 민감하며 측정 단위의 유사성에 의존한다.",
+      "D. K-평균 군집화는 개발자의 감독 없이 군집의 수를 결정한다."
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 139,
+    "eng_q": "Which of the following is the GREATEST benefit of using large language models (LLMs) to identify potential control deficiencies?",
+    "eng_choices": [
+      "A. Independently verifying audit options based on control assessments",
+      "B. Summarizing multiple process narratives for inconsistencies",
+      "C. Simulating financial transactions for internal control testing",
+      "D. Allowing the auditor to replace walkthroughs with automated testing"
+    ],
+    "kor_q": "다음 중 잠재적인 통제 결함을 식별하기 위해 대규모 언어 모델(LLM)을 사용하는 것의 가장 큰 이점은 무엇입니까?",
+    "kor_choices": [
+      "A. 통제 평가를 기반으로 감사 옵션을 독립적으로 검증하는 것",
+      "B. 여러 프로세스 설명(narratives)을 요약하여 불일치(inconsistencies)를 식별하는 것",
+      "C. 내부 통제 테스트를 위해 금융 거래를 시뮬레이션하는 것",
+      "D. 감사인이 워크쓰루(walkthroughs)를 자동화된 테스트로 대체하도록 허용하는 것"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 140,
+    "eng_q": "A generative AI system has a validation control in place to reject inappropriate questions by checking them against built-in ethical standards. Which of the following enables malicious actors to circumvent this control through prompt engineering?",
+    "eng_choices": [
+      "A. Submitting the same questions in a foreign language translated by another AI-based system",
+      "B. Presenting theoretical situations to justify the reason for asking the questions",
+      "C. Asking the same questions later when the algorithm has changed after further learning",
+      "D. Randomly placing keywords unrelated to the main topic"
+    ],
+    "kor_q": "생성형 AI 시스템에 내장된 윤리 표준을 확인하여 부적절한 질문을 거부하는 유효성 검사 통제(validation control)가 마련되어 있다. 다음 중 악의적인 행위자가 프롬프트 엔지니어링(prompt engineering)을 통해 이 통제를 **우회(circumvent)**할 수 있도록 하는 것은 무엇인가?",
+    "kor_choices": [
+      "A. 다른 AI 기반 시스템으로 번역된 동일한 질문을 외국어로 제출하는 것",
+      "B. 질문하는 이유를 정당화하기 위해 이론적인 상황을 제시하는 것",
+      "C. 알고리즘이 추가 학습 후 변경되었을 때 나중에 동일한 질문을 하는 것",
+      "D. 주요 주제와 관련 없는 키워드를 무작위로 배치하는 것"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 141,
+    "eng_q": "Which of the following is the PRIMARY advantage of using K-fold cross validation when evaluating the performance of a machine learning (ML) model?",
+    "eng_choices": [
+      "A. It facilitates performing regressions on smaller data sets.",
+      "B. It helps minimize computational costs when evaluating complex models.",
+      "C. It enables the reduction of model bias by setting the K variable to higher values.",
+      "D. It uses multiple training and testing cycles to minimize overfitting."
+    ],
+    "kor_q": "머신러닝(ML) 모델의 성능을 평가할 때 K-겹 교차 검증(K-fold cross validation)을 사용하는 주된 이점은 다음 중 무엇입니까?",
+    "kor_choices": [
+      "A. 더 작은 데이터 세트에서 회귀를 수행하는 데 용이하다.",
+      "B. 복잡한 모델을 평가할 때 계산 비용을 최소화하는 데 도움이 된다.",
+      "C. K 변수를 더 높은 값으로 설정하여 모델 편향을 줄이는 것을 가능하게 한다.",
+      "D. 과적합(overfitting)을 최소화하기 위해 여러 학습 및 테스트 주기를 사용한다."
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 142,
+    "eng_q": "Which of the following is the PRIMARY reason IS auditors must be aware that generative AI may return different investment recommendations from the same set of data?",
+    "eng_choices": [
+      "A. Limitations can arise in the quantification of risk profiles.",
+      "B. Neural node access varies each time the process is executed.",
+      "C. Computational logic is based on probabilities.",
+      "D. Servers are reconfigured periodically."
+    ],
+    "kor_q": "다음 중 IS 감사인이 생성형 AI가 동일한 데이터 세트에서 서로 다른 투자 권고를 반환할 수 있다는 사실을 인지해야 하는 **주된 이유(PRIMARY reason)**는 무엇인가?",
+    "kor_choices": [
+      "A. 위험 프로필 정량화에 제한이 발생할 수 있기 때문이다.",
+      "B. 프로세스가 실행될 때마다 뉴럴 노드 접근이 달라지기 때문이다.",
+      "C. 계산 논리(Computational logic)가 확률에 기반하기 때문이다.",
+      "D. 서버가 주기적으로 재구성되기 때문이다."
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 143,
+    "eng_q": "When utilizing a machine learning (ML) model to predict whether a wind turbine electricity generator will fail, which model evaluation metric should be the PRIMARY focus?",
+    "eng_choices": [
+      "A. Precision",
+      "B. Specificity",
+      "C. Accuracy",
+      "D. Recall"
+    ],
+    "kor_q": "풍력 터빈 발전기가 고장 날지 여부를 예측하기 위해 머신러닝(ML) 모델을 활용할 때, 어떤 모델 평가 지표에 주로 초점을 맞추어야 하는가?",
+    "kor_choices": [
+      "A. 정밀도 (Precision)",
+      "B. 특이도 (Specificity)",
+      "C. 정확도 (Accuracy)",
+      "D. 재현율 (Recall)"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 144,
+    "eng_q": "While evaluating a complex machine learning (ML) model used for regulatory compliance in a financial institution, which of the following should the IS auditor do to BEST ensure transparency?",
+    "eng_choices": [
+      "A. Document sources and data processes.",
+      "B. Create dashboards to show outputs.",
+      "C. Provide periodic model audit reports.",
+      "D. Use tools that explain model decisions."
+    ],
+    "kor_q": "금융 기관의 규정 준수(regulatory compliance)에 사용되는 복잡한 머신러닝(ML) 모델을 평가할 때, IS 감사인이 가장 잘 투명성을 보장하기 위해 취해야 할 조치는 다음 중 무엇인가?",
+    "kor_choices": [
+      "A. 데이터 출처와 처리 프로세스를 문서화한다.",
+      "B. 결과를 보여주기 위한 대시보드를 생성한다.",
+      "C. 주기적인 모델 감사 보고서를 제공한다.",
+      "D. 모델 결정을 설명하는 도구(XAI)를 사용한다."
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 145,
+    "eng_q": "A healthcare organization uses an AI model to analyze patient data and provide diagnostic recommendations. Which of the following MOST effectively detects data drift related to the model's predictions?",
+    "eng_choices": [
+      "A. Comparing incoming patient data distributions with the training data set",
+      "B. Applying overrides to allow healthcare professionals to correct the AI model's recommendations",
+      "C. Conducting periodic model retraining to ensure alignment with updated patient data",
+      "D. Using adversarial testing to simulate scenarios that stress test the model's predictions"
+    ],
+    "kor_q": "한 의료 기관이 환자 데이터를 분석하고 진단 권고를 제공하기 위해 AI 모델을 사용한다. 다음 중 모델의 예측과 관련된 데이터 드리프트(data drift)를 가장 효과적으로 탐지하는 것은 무엇입니까?",
+    "kor_choices": [
+      "A. 들어오는 환자 데이터 분포를 훈련 데이터 세트와 비교하는 것",
+      "B. 의료 전문가가 AI 모델의 권고를 수정할 수 있도록 오버라이드를 적용하는 것",
+      "C. 업데이트된 환자 데이터와의 정렬을 보장하기 위해 주기적인 모델 재훈련을 수행하는 것",
+      "D. 모델 예측을 스트레스 테스트하는 시나리오를 시뮬레이션하기 위해 적대적 테스트를 사용하는 것"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 146,
+    "eng_q": "Which of the following is the MOST important to consider when auditing an organization's AI procedures?",
+    "eng_choices": [
+      "A. Frequency of AI system updates to enhance security",
+      "B. Employee training on recognized AI best practices",
+      "C. Backup and recovery in the event of an AI data breach",
+      "D. AI data validation and filtration to prevent data poisoning"
+    ],
+    "kor_q": "다음 중 조직의 AI 절차를 감사할 때 가장 중요하게 고려해야 할 사항은 무엇인가?",
+    "kor_choices": [
+      "A. 보안 강화를 위한 AI 시스템 업데이트 빈도",
+      "B. 인정된 AI 모범 사례에 대한 직원 교육",
+      "C. AI 데이터 침해 발생 시 백업 및 복구",
+      "D. 데이터 포이즈닝(data poisoning)을 방지하기 위한 AI 데이터 검증 및 필터링"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 147,
+    "eng_q": "An organization is reviewing its existing data governance framework after implementing an AI-based document repository solution. Which of the following should be the PRIMARY consideration?",
+    "eng_choices": [
+      "A. Data retention policy",
+      "B. Data classification",
+      "C. Data enrichment",
+      "D. Qualitative data collection"
+    ],
+    "kor_q": "한 조직이 AI 기반 문서 저장소 솔루션을 구현한 후 기존 데이터 거버넌스 프레임워크를 검토하고 있습니다. 다음 중 가장 중요한 고려 사항은 무엇입니까?",
+    "kor_choices": [
+      "A. 데이터 보존 정책",
+      "B. 데이터 분류",
+      "C. 데이터 풍부화",
+      "D. 정성적 데이터 수집"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 148,
+    "eng_q": "Which of the following should be an IS auditor's GREATEST concern if class imbalance is identified in training data for an AI model?",
+    "eng_choices": [
+      "A. Data drift",
+      "B. Data quality",
+      "C. Model bias",
+      "D. Model overfitting"
+    ],
+    "kor_q": "AI 모델의 학습 데이터에서 **클래스 불균형(class imbalance)**이 식별될 경우 IS 감사인의 가장 큰 우려 사항은 다음 중 무엇입니까?",
+    "kor_choices": [
+      "A. 데이터 드리프트",
+      "B. 데이터 품질",
+      "C. 모델 편향",
+      "D. 모델 과적합"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 149,
+    "eng_q": "The PRIMARY objective of machine learning (ML) in data processing is to:",
+    "eng_choices": [
+      "A. Analyze data sets to identify visual patterns and trends.",
+      "B. Enhance the explainability of AI model outputs.",
+      "C. Perform actions that would typically require human intelligence.",
+      "D. Draw statistical inferences for creating artificial human intelligence."
+    ],
+    "kor_q": "다음 중 데이터 처리에서 머신러닝(ML)의 **주된 목적(PRIMARY objective)**은 무엇인가?",
+    "kor_choices": [
+      "A. 데이터 세트를 분석하여 시각적 패턴과 추세를 식별한다.",
+      "B. AI 모델 출력의 설명 가능성을 높인다.",
+      "C. 일반적으로 인간의 지능이 필요한 행동을 수행한다.",
+      "D. 인공 인간 지능을 만들기 위한 통계적 추론을 도출한다."
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 150,
+    "eng_q": "For a sales promotion, an AI system sorts customer attributes into several categories by analyzing transaction history. Verifying which of the following would BEST validate the effectiveness of this process?",
+    "eng_choices": [
+      "A. Stress tests are regularly conducted to maintain consistent AI performance.",
+      "B. The applied methodology adequately reflects business objectives.",
+      "C. Sensitive attributes are converted to other data types prior to input.",
+      "D. Sampling of AI output is conducted to identify unusual decisions."
+    ],
+    "kor_q": "판매 촉진(sales promotion)을 위해 AI 시스템이 거래 이력을 분석하여 고객 속성을 여러 범주로 분류한다. 다음 중 이 프로세스의 효과성(effectiveness)을 가장 잘 검증하는 것은 무엇인가?",
+    "kor_choices": [
+      "A. 일관된 AI 성능을 유지하기 위해 정기적으로 스트레스 테스트를 수행하는 것",
+      "B. 적용된 방법론이 비즈니스 목표를 적절하게 반영하는지 확인하는 것",
+      "C. 민감한 속성이 입력 전에 다른 데이터 유형으로 변환되는 것",
+      "D. 비정상적인 결정(unusual decisions)을 식별하기 위해 AI 출력의 샘플링을 수행하는 것"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 151,
+    "eng_q": "A car manufacturer uses an AI model to predict maintenance needs for its vehicles. Which of the following techniques can an IS auditor apply to MOST effectively verify the AI model's decisions to stakeholders?",
+    "eng_choices": [
+      "A. Using neural network visualization to show how the AI model processes data through its layers",
+      "B. Using K-means algorithms to group vehicles based on mileage or engine temperature for maintenance patterns",
+      "C. Utilizing support vector machines (SVM) to classify vehicles based on maintenance urgency",
+      "D. Using local interpretable model-agnostic explanation (LIME) to analyze how specific features contribute to predictions"
+    ],
+    "kor_q": "자동차 제조업체가 차량의 유지보수 필요성을 예측하는 AI 모델을 사용한다. 다음 중 IS 감사인이 AI 모델의 결정을 이해관계자에게 가장 효과적으로 검증하기 위해 적용할 수 있는 기법은 무엇인가?",
+    "kor_choices": [
+      "A. 신경망 시각화를 사용하여 AI 모델이 데이터 레이어를 통해 데이터를 처리하는 방식을 보여주는 것",
+      "B. K-평균 알고리즘을 사용하여 주행 거리 또는 엔진 온도에 따라 차량을 그룹화하여 유지보수 패턴을 파악하는 것",
+      "C. 유지보수 긴급도에 따라 차량을 분류하기 위해 서포트 벡터 머신(SVM)을 활용하는 것",
+      "D. 특정 특징(features)이 예측에 어떻게 기여했는지 분석하기 위해 로컬 해석 가능 모델 불가지론적 설명(LIME)을 사용하는 것"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 152,
+    "eng_q": "Which metric is the MOST important to consider when reviewing the performance of a machine learning model in avoiding false positive results?",
+    "eng_choices": [
+      "A. Precision",
+      "B. Accuracy",
+      "C. F1 score",
+      "D. Recall"
+    ],
+    "kor_q": "오탐(false positive) 결과를 피하는 머신러닝 모델의 성능을 검토할 때 가장 중요하게 고려해야 하는 지표는 무엇입니까?",
+    "kor_choices": [
+      "A. 정밀도 (Precision)",
+      "B. 정확도 (Accuracy)",
+      "C. F1 점수 (F1 score)",
+      "D. 재현율 (Recall)"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 153,
+    "eng_q": "Which of the following is MOST important to consider when evaluating ethical risk related to data used for training an AI model?",
+    "eng_choices": [
+      "A. Ability to generate diverse outputs",
+      "B. Sensitivity and origin of training data",
+      "C. Frequency of model updates",
+      "D. Cleaning and validation methods for training data"
+    ],
+    "kor_q": "다음 중 AI 모델 학습에 사용되는 데이터와 관련된 **윤리적 위험(ethical risk)**을 평가할 때 가장 중요하게 고려해야 할 사항은 무엇입니까?",
+    "kor_choices": [
+      "A. 다양한 출력을 생성하는 능력",
+      "B. 학습 데이터의 민감성 및 출처(origin)",
+      "C. 모델 업데이트 빈도",
+      "D. 학습 데이터의 정제 및 유효성 검사 방법"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 154,
+    "eng_q": "An organization uses an AI image generation platform to create promotional materials. An IS auditor identifies that the platform includes copyrighted images in its training data. Which of the following is the auditor's BEST recommendation to address this issue?",
+    "eng_choices": [
+      "A. Implement a manual review process to ensure no copyrighted images are used in generated outputs.",
+      "B. Suspend the use of the platform until the training data is sanitized.",
+      "C. Label all AI-generated images to disclaim the possibility of third-party content.",
+      "D. Use a platform that certifies the provenance and licensing of its training data."
+    ],
+    "kor_q": "한 조직이 홍보 자료를 만들기 위해 AI 이미지 생성 플랫폼을 사용한다. IS 감사인은 이 플랫폼이 훈련 데이터에 **저작권이 있는 이미지(copyrighted images)**를 포함하고 있음을 확인했다. 다음 중 이 문제를 해결하기 위한 감사인의 가장 좋은 권고는 무엇인가?",
+    "kor_choices": [
+      "A. 생성된 출력물에 저작권이 있는 이미지가 사용되지 않도록 수동 검토 프로세스를 구현한다.",
+      "B. 훈련 데이터가 정화될 때까지 플랫폼 사용을 중단한다.",
+      "C. 제3자 콘텐츠의 가능성을 부인하기 위해 모든 AI 생성 이미지에 라벨을 붙인다.",
+      "D. 훈련 데이터의 출처(provenance)와 라이선스(licensing)를 인증하는 플랫폼을 사용한다."
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 155,
+    "eng_q": "Which of the following metrics are the BEST indication of a mature and effective approach to an organization's data governance program for its AI systems?",
+    "eng_choices": [
+      "A. Number of AI projects completed within the last fiscal year",
+      "B. Percentage of AI models with documented data lineage",
+      "C. Frequency of data quality audits on the organization's data sets",
+      "D. Total budget allocated to AI initiatives across all departments"
+    ],
+    "kor_q": "다음 중 조직의 AI 시스템에 대한 데이터 거버넌스 프로그램이 성숙하고 효과적이라는 것을 보여주는 가장 좋은 지표는 무엇인가?",
+    "kor_choices": [
+      "A. 지난 회계연도에 완료된 AI 프로젝트 수",
+      "B. 문서화된 데이터 계보(data lineage)를 가진 AI 모델의 비율",
+      "C. 조직의 데이터 세트에 대한 데이터 품질 감사의 빈도",
+      "D. 모든 부서의 AI 이니셔티브에 할당된 총 예산"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 156,
+    "eng_q": "Which of the following is the MOST important step in an AI incident management process to ensure continuous improvement?",
+    "eng_choices": [
+      "A. Define ownership",
+      "B. Root cause analysis",
+      "C. Archive logs",
+      "D. Assess severity"
+    ],
+    "kor_q": "다음 중 지속적인 개선을 보장하기 위해 AI 사고 관리 프로세스에서 가장 중요한 단계는 무엇입니까?",
+    "kor_choices": [
+      "A. 소유권 정의",
+      "B. 근본 원인 분석",
+      "C. 로그 보관",
+      "D. 심각도 평가"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 157,
+    "eng_q": "Which of the following is an IS auditor's MOST important course of action when determining whether source data should be entered into approved generative AI tools to assist with an audit?",
+    "eng_choices": [
+      "A. Validate that the tool is leveraging the latest model.",
+      "B. Validate that the tool provides a privacy notice.",
+      "C. Determine whether any AI model hallucinations have occurred.",
+      "D. Determine whether the information is reliable."
+    ],
+    "kor_q": "다음 중 IS 감사인이 감사에 도움을 주기 위해 승인된 생성형 AI(generative AI) 도구에 원본 데이터를 입력해야 할지 결정할 때 취해야 할 가장 중요한 조치는 무엇인가?",
+    "kor_choices": [
+      "A. 해당 도구가 최신 모델을 활용하고 있는지 검증하는 것",
+      "B. 해당 도구가 개인 정보 보호 고지(privacy notice)를 제공하는지 검증하는 것",
+      "C. AI 모델의 환각(hallucinations) 현상이 발생했는지 여부를 판단하는 것",
+      "D. 해당 정보가 신뢰할 수 있는지(reliable) 여부를 판단하는 것"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 158,
+    "eng_q": "An IS auditor is performing an inventory audit for a manufacturing organization. Which of the following would BEST enable the auditor to identify types of products without assistance from organizational staff?",
+    "eng_choices": [
+      "A. Natural language processing",
+      "B. Speech modeling",
+      "C. Robotic process automation (RPA)",
+      "D. Computer vision"
+    ],
+    "kor_q": "IS 감사인이 제조 조직에 대한 재고 감사(inventory audit)를 수행하고 있다. 다음 중 조직 직원의 도움 없이 감사인이 가장 잘 제품 유형을 식별할 수 있게 해주는 것은 무엇인가?",
+    "kor_choices": [
+      "A. 자연어 처리",
+      "B. 음성 모델링",
+      "C. 로봇 프로세스 자동화 (RPA)",
+      "D. 컴퓨터 비전"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 159,
+    "eng_q": "When developing an audit plan, which of the following is MOST important specifically for the transparency of an AI application?",
+    "eng_choices": [
+      "A. Explainability testing",
+      "B. Regression testing",
+      "C. Compliance testing",
+      "D. Validation testing"
+    ],
+    "kor_q": "감사 계획을 개발할 때, AI 애플리케이션의 **투명성(transparency)**을 위해 특별히 가장 중요한 것은 다음 중 무엇입니까?",
+    "kor_choices": [
+      "A. 설명 가능성 테스트",
+      "B. 회귀 테스트",
+      "C. 규정 준수 테스트",
+      "D. 유효성 검사 테스트"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 160,
+    "eng_q": "An IS auditor is auditing a financial system in which a generative AI tool is used to identify trends in batches of 4,000 rows, while the generative AI tool has a limit of 3,000 tokens. Which of the following is the GREATEST concern?",
+    "eng_choices": [
+      "A. The AI will process only a portion of the data set.",
+      "B. The AI will prioritize high-value entries.",
+      "C. The AI will reject the data set and not analyze the data.",
+      "D. The AI output will be biased toward the first 3,000 tokens."
+    ],
+    "kor_q": "IS 감사인이 4,000개 행(rows)으로 이루어진 배치(batch)에서 추세를 식별하기 위해 생성형 AI 도구가 사용되는 금융 시스템을 감사하고 있다. 이 생성형 AI 도구는 3,000개의 토큰(tokens) 제한이 있다. 다음 중 **가장 큰 우려 사항(GREATEST concern)**은 무엇인가?",
+    "kor_choices": [
+      "A. AI가 데이터 세트의 일부만 처리할 것이다.",
+      "B. AI가 가치가 높은 항목을 우선순위로 둘 것이다.",
+      "C. AI가 데이터 세트를 거부하고 데이터를 분석하지 않을 것이다.",
+      "D. AI 출력 결과가 처음 3,000개 토큰에 편향될 것이다."
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 161,
+    "eng_q": "An IS auditor is auditing an organization's data governance framework. The primary objective is to provide assurance that data management practices are standardized to support a trustworthy AI system. Which of the following should be the auditor's MOST important consideration?",
+    "eng_choices": [
+      "A. Retention of stored data",
+      "B. Portability of data",
+      "C. Data practices for training models",
+      "D. Accountability for data management"
+    ],
+    "kor_q": "IS 감사인은 조직의 데이터 거버넌스 프레임워크를 감사하고 있다. 주된 목표는 데이터 관리 관행이 신뢰할 수 있는 AI 시스템을 지원하기 위해 표준화되었음을 보장하는 것이다. 다음 중 감사인이 가장 중요하게 고려해야 할 사항은 무엇인가?",
+    "kor_choices": [
+      "A. 저장된 데이터의 보존",
+      "B. 데이터의 이동성",
+      "C. 모델 훈련을 위한 데이터 관행",
+      "D. 데이터 관리에 대한 책임 소재"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 162,
+    "eng_q": "An internal audit department notices that AI-generated audit reports are producing false conclusions. Which of the following is the BEST way to correct this issue?",
+    "eng_choices": [
+      "A. Increase the model context.",
+      "B. Suspend utilization of the tool until resolved.",
+      "C. Decrease the model's creativity score.",
+      "D. Update service level agreements (SLAs)."
+    ],
+    "kor_q": "내부 감사 부서가 AI가 생성한 감사 보고서에서 허위 결론(false conclusions)이 도출되고 있음을 확인했습니다. 다음 중 이 문제를 해결하는 가장 좋은 방법은 무엇입니까?",
+    "kor_choices": [
+      "A. 모델 컨텍스트(context)를 증가시키는 것.",
+      "B. 문제가 해결될 때까지 도구 사용을 중단하는 것.",
+      "C. 모델의 창의성 점수(creativity score)를 감소시키는 것.",
+      "D. 서비스 수준 계약(SLA)을 업데이트하는 것."
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 163,
+    "eng_q": "An IS auditor is interviewing management about implemented controls around machine learning (ML) models deployed in the production environment. Which of the following schedules for reviewing the performance of a deployed model would be of GREATEST concern to the auditor?",
+    "eng_choices": [
+      "A. After changes to hardware and software platforms",
+      "B. After functionality changes",
+      "C. One time prior to migrating to production",
+      "D. On an annual recurring basis"
+    ],
+    "kor_q": "IS 감사인이 프로덕션 환경에 배포된 머신러닝(ML) 모델에 대한 통제 사항에 대해 경영진과 인터뷰하고 있다. 배포된 모델의 성능을 검토하는 다음 일정 중 감사인이 가장 크게 우려해야 할 것은 무엇인가?",
+    "kor_choices": [
+      "A. 하드웨어 및 소프트웨어 플랫폼 변경 후",
+      "B. 기능 변경 후",
+      "C. 프로덕션으로 마이그레이션하기 전 한 번만",
+      "D. 연례적으로 정기적으로"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 164,
+    "eng_q": "Which of the following is the BEST reason that recurrent neural networks enable language translation of documents?",
+    "eng_choices": [
+      "A. The process is sequential.",
+      "B. The process uses association rules.",
+      "C. The process is specialized for grid data.",
+      "D. The process is unidirectional."
+    ],
+    "kor_q": "다음 중 순환 신경망(Recurrent Neural Networks, RNN)이 문서의 언어 번역을 가능하게 하는 가장 좋은 이유는 무엇입니까?",
+    "kor_choices": [
+      "A. 프로세스가 순차적이기 때문이다.",
+      "B. 프로세스가 연관 규칙을 사용하기 때문이다.",
+      "C. 프로세스가 그리드 데이터에 특화되었기 때문이다.",
+      "D. 프로세스가 단방향이기 때문이다."
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 165,
+    "eng_q": "A retail organization uses an AI model to forecast inventory based on customer purchasing trends and updates the model quarterly. The model recently failed to recognize a surge in demand during a popular shopping season. Which of the following issues does this situation BEST demonstrate?",
+    "eng_choices": [
+      "A. Limited data set diversity impacting model training",
+      "B. Data drift impacting system forecasting",
+      "C. Overfitting issues due to a small training data set",
+      "D. Lack of outlier checks in data affecting forecast accuracy"
+    ],
+    "kor_q": "한 소매 조직이 고객 구매 동향을 기반으로 재고를 예측하는 AI 모델을 사용하며 분기별로 모델을 업데이트한다. 이 모델이 최근 인기 쇼핑 시즌 동안 수요 급증을 인식하지 못했다. 다음 중 이 상황이 가장 잘 보여주는 문제는 무엇인가?",
+    "kor_choices": [
+      "A. 모델 훈련에 영향을 미치는 제한된 데이터 세트 다양성",
+      "B. 시스템 예측에 영향을 미치는 데이터 드리프트(Data drift)",
+      "C. 작은 훈련 데이터 세트로 인한 과적합(Overfitting) 문제",
+      "D. 예측 정확도에 영향을 미치는 데이터의 이상치(Outlier) 확인 부족"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 166,
+    "eng_q": "An organization deploys an AI recruitment platform to screen job applicants. The IS auditor identifies that the platform's decisions may be influenced by model bias. Which of the following risk mitigation strategies is BEST for the auditor to recommend?",
+    "eng_choices": [
+      "A. Implement a process to periodically test the AI system for biases and adjust parameters as needed.",
+      "B. Suspend the use of the AI system until the training data can be verified for fairness and compliance.",
+      "C. Retrain the AI model using an external data set certified for inclusivity and fairness.",
+      "D. Require manual reviews of all AI-generated recruitment decisions before hiring is finalized."
+    ],
+    "kor_q": "한 조직이 구직자를 심사하기 위해 AI 채용 플랫폼을 배포했다. IS 감사인은 이 플랫폼의 결정이 **모델 편향(model bias)**에 의해 영향을 받을 수 있음을 확인했다. 다음 중 감사인이 권장해야 할 가장 좋은 위험 완화 전략은 무엇인가?",
+    "kor_choices": [
+      "A. AI 시스템의 편향성을 주기적으로 테스트하고 필요에 따라 매개변수를 조정하는 프로세스를 구현한다.",
+      "B. 훈련 데이터가 공정성과 규정 준수 여부를 검증할 수 있을 때까지 AI 시스템 사용을 중단한다.",
+      "C. 포괄성과 공정성이 인증된 외부 데이터 세트를 사용하여 AI 모델을 재훈련한다.",
+      "D. 채용이 확정되기 전에 AI가 생성한 모든 채용 결정에 대해 수동 검토를 요구한다."
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 167,
+    "eng_q": "Which of the following is the GREATEST data quality risk when using an AI tool to assist with audit procedures?",
+    "eng_choices": [
+      "A. Utilizing unstructured data sources without standardized preprocessing",
+      "B. Training models on historical audit results generated prior to AI adoption",
+      "C. Embedding AI audit tools in transactional systems without user training",
+      "D. Applying automated anomaly detection without human oversight"
+    ],
+    "kor_q": "다음 중 감사 절차를 지원하기 위해 AI 도구를 사용할 때 가장 큰 데이터 품질 위험은 무엇입니까?",
+    "kor_choices": [
+      "A. 표준화된 전처리 없이 비정형 데이터 소스 활용",
+      "B. AI 도입 이전에 생성된 과거 감사 결과로 모델 학습",
+      "C. 사용자 교육 없이 거래 시스템에 AI 감사 도구 삽입",
+      "D. 인간 감독 없이 자동화된 이상 징후 탐지 적용"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 168,
+    "eng_q": "Which of the following controls MOST effectively helps to ensure an AI model is resilient against external threats?",
+    "eng_choices": [
+      "A. AI data set anonymization",
+      "B. Monitoring of AI model developers",
+      "C. Monitoring of AI access logs",
+      "D. AI model configuration testing"
+    ],
+    "kor_q": "다음 중 AI 모델이 외부 위협에 대해 **탄력성(resilient)**을 갖도록 보장하는 데 가장 효과적으로 도움이 되는 통제는 무엇인가?",
+    "kor_choices": [
+      "A. AI 데이터 세트 익명화",
+      "B. AI 모델 개발자 모니터링",
+      "C. AI 접근 로그 모니터링",
+      "D. AI 모델 구성 테스트"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 169,
+    "eng_q": "During audit planning, an IS auditor reviews the correlation matrix. Which variable pair from an electrical generation facility has the MOST significant correlation?",
+    "eng_choices": [
+      "A. Electricity demand and machine torque is 0.0",
+      "B. Daily precipitation and generator efficiency is 0.09",
+      "C. Temperature and generator effectiveness is -0.85",
+      "D. Rotational speed and tool wear is 0.56"
+    ],
+    "kor_q": "감사 계획 중에 IS 감사인이 상관 행렬(correlation matrix)을 검토합니다. 전기 발전 시설의 변수 쌍 중 **가장 중요한 상관관계(MOST significant correlation)**를 갖는 것은 무엇입니까?",
+    "kor_choices": [
+      "A. 전기 수요와 기계 토크는 0.0",
+      "B. 일일 강수량과 발전기 효율성은 0.09",
+      "C. 온도와 발전기 유효성은 -0.85",
+      "D. 회전 속도와 도구 마모는 0.56"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 170,
+    "eng_q": "A healthcare organization uses patient data to train an AI model for early disease detection. Which of the following practices provides the BEST assurance that personal data is secure and its integrity is maintained?",
+    "eng_choices": [
+      "A. Encrypting stored data to reduce exposure and log access",
+      "B. Updating the AI model with new data and tracking changes",
+      "C. Implementing strict data access controls and conducting security tests",
+      "D. Anonymizing patient data and performing regular quality checks"
+    ],
+    "kor_q": "한 의료 조직이 환자 데이터를 사용하여 조기 질병 탐지를 위한 AI 모델을 훈련시킨다. 다음 중 개인 데이터가 안전하게 보호되고 무결성(integrity)이 유지된다는 가장 좋은 확신을 제공하는 관행은 무엇인가?",
+    "kor_choices": [
+      "A. 저장된 데이터를 암호화하여 노출을 줄이고 접근을 기록하는 것",
+      "B. 새로운 데이터로 AI 모델을 업데이트하고 변경 사항을 추적하는 것",
+      "C. 엄격한 데이터 접근 통제를 구현하고 보안 테스트를 수행하는 것",
+      "D. 환자 데이터를 익명화하고 정기적인 품질 검사를 수행하는 것"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 171,
+    "eng_q": "Which of the following is MOST important to review in order to gain assurance that an AI model is performing without biases?",
+    "eng_choices": [
+      "A. AI training data",
+      "B. AI development environment",
+      "C. AI model adaptability",
+      "D. AI model temperature"
+    ],
+    "kor_q": "다음 중 AI 모델이 편향 없이 작동하고 있다는 확신을 얻기 위해 검토해야 할 가장 중요한 것은 무엇인가?",
+    "kor_choices": [
+      "A. AI 훈련 데이터",
+      "B. AI 개발 환경",
+      "C. AI 모델 적응성",
+      "D. AI 모델 온도"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 172,
+    "eng_q": "Which of the following is the MOST important reason to establish AI governance structures that extend beyond regulatory compliance?",
+    "eng_choices": [
+      "A. To align with global AI data privacy standards",
+      "B. To mitigate reputational risk associated with public scrutiny of AI systems",
+      "C. To ensure ethical integrity throughout the AI life cycle",
+      "D. To establish guardrails limiting AI system functionality to approved use cases"
+    ],
+    "kor_q": "다음 중 규제 준수(regulatory compliance)를 넘어 확장되는 AI 거버넌스 구조를 확립하는 가장 중요한 이유는 무엇입니까?",
+    "kor_choices": [
+      "A. 글로벌 AI 데이터 개인 정보 보호 표준과 일치시키기 위해",
+      "B. AI 시스템에 대한 대중의 감시와 관련된 평판 위험을 완화하기 위해",
+      "C. AI 수명 주기 전반에 걸쳐 윤리적 무결성을 보장하기 위해",
+      "D. AI 시스템 기능을 승인된 사용 사례로 제한하는 안전 장치(guardrails)를 설정하기 위해"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 173,
+    "eng_q": "Which of the following is the MOST effective way an IS auditor could use generative AI to plan an audit of a new database storing transactional data?",
+    "eng_choices": [
+      "A. Identifying separation of duties conflicts for database data changes",
+      "B. Developing architecture diagrams",
+      "C. Identifying technology-specific risk and considerations",
+      "D. Summarizing meeting transcripts from interviews with database administrators (DBAs)"
+    ],
+    "kor_q": "다음 중 IS 감사인이 새로운 트랜잭션 데이터를 저장하는 데이터베이스 감사를 계획하기 위해 생성형 AI(generative AI)를 활용할 수 있는 가장 효과적인 방법은 무엇인가?",
+    "kor_choices": [
+      "A. 데이터베이스 데이터 변경에 대한 직무 분리(separation of duties) 충돌을 식별하는 것",
+      "B. 아키텍처 다이어그램을 개발하는 것",
+      "C. 기술 특화 위험 및 고려 사항을 식별하는 것",
+      "D. 데이터베이스 관리자(DBA)와의 인터뷰 회의록을 요약하는 것"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 174,
+    "eng_q": "Which of the following is the MOST important risk for an IS auditor to consider when reviewing the adoption of an AI system?",
+    "eng_choices": [
+      "A. Costs associated with AI system maintenance",
+      "B. Immaturity of AI systems in the industry",
+      "C. Bias in AI system decision making",
+      "D. Resistance to the use of AI technology"
+    ],
+    "kor_q": "다음 중 IS 감사인이 AI 시스템 도입을 검토할 때 고려해야 할 가장 중요한 위험은 무엇인가?",
+    "kor_choices": [
+      "A. AI 시스템 유지보수와 관련된 비용",
+      "B. 업계 내 AI 시스템의 미성숙",
+      "C. AI 시스템 의사 결정의 편향(Bias)",
+      "D. AI 기술 사용에 대한 거부감"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 175,
+    "eng_q": "A bank uses a video-based know your customer (KYC) verification process. Cybercriminals exploit this process by using deepfake technology to impersonate bank customers. Which of the following countermeasures is the BEST way for the bank to mitigate this risk?",
+    "eng_choices": [
+      "A. Requesting additional identity and address documents for verification",
+      "B. Leveraging AI-based liveness detection during video verification",
+      "C. Encrypting all customer data and communication",
+      "D. Discontinuing the use of the video-based verification process"
+    ],
+    "kor_q": "한 은행이 영상 기반의 KYC(고객 알기 제도) 인증 프로세스를 사용한다. 사이버 범죄자들은 딥페이크 기술을 사용하여 은행 고객을 사칭함으로써 이 프로세스를 악용한다. 다음 중 은행이 이 위험을 완화하기 위한 가장 좋은 대응책은 무엇인가?",
+    "kor_choices": [
+      "A. 추가적인 신분증 및 주소 문서를 요청하여 확인하는 것",
+      "B. 영상 인증 과정에서 AI 기반의 생체 감지(liveness detection) 기능을 활용하는 것",
+      "C. 모든 고객 데이터와 통신을 암호화하는 것",
+      "D. 영상 기반 인증 프로세스 사용을 중단하는 것"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 176,
+    "eng_q": "Which of the following should be done FIRST when developing an incident management process for AI threats?",
+    "eng_choices": [
+      "A. Establish incident classification procedures",
+      "B. Define clear roles and responsibilities",
+      "C. Configure SIEM for security alerts",
+      "D. Develop incident escalation procedures"
+    ],
+    "kor_q": "다음 중 AI 위협에 대한 사고 관리 프로세스를 개발할 때 가장 먼저 수행해야 하는 것은 무엇입니까?",
+    "kor_choices": [
+      "A. 사고 분류 절차를 확립하는 것",
+      "B. 명확한 역할 및 책임을 정의하는 것",
+      "C. 보안 경고를 위해 SIEM(Security Information and Event Management)을 구성하는 것",
+      "D. 사고 에스컬레이션 절차를 개발하는 것"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 177,
+    "eng_q": "An IS auditor is testing an AI-based fraud detection system that flags suspicious transactions and finds that the system has a high false positive rate. Which of the following testing methods should be prioritized to BEST optimize the detection rate?",
+    "eng_choices": [
+      "A. Regression testing",
+      "B. Cross-validation testing",
+      "C. Substantive testing",
+      "D. Benford's Law analysis"
+    ],
+    "kor_q": "IS 감사인이 의심스러운 거래에 플래그를 지정하는 AI 기반 사기 탐지 시스템을 테스트하고 있는데, 시스템의 오탐률(false positive rate)이 높다는 것을 발견했다. 다음 중 탐지율을 가장 잘 최적화하기 위해 우선적으로 적용해야 할 테스트 방법은 무엇인가?",
+    "kor_choices": [
+      "A. 회귀 테스트",
+      "B. 교차 검증 테스트",
+      "C. 실증 테스트",
+      "D. 벤포드의 법칙 분석"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 178,
+    "eng_q": "During a pre-implementation risk assessment, an AI model is determined to present a significant risk of bias and potential harm in excess of the organization's risk tolerance. Which of the following is the MOST appropriate response?",
+    "eng_choices": [
+      "A. Postpone deployment until the risk can be safely managed.",
+      "B. Enhance the data that the model is trained on.",
+      "C. Obtain board approval for an exception.",
+      "D. Revisit the risk tolerance to ensure it is appropriate."
+    ],
+    "kor_q": "사전 구현 위험 평가(pre-implementation risk assessment) 동안, AI 모델이 조직의 위험 허용 수준(risk tolerance)을 초과하는 상당한 편향 위험 및 잠재적 피해를 제시한다고 결정되었다. 다음 중 가장 적절한 대응은 무엇인가?",
+    "kor_choices": [
+      "A. 위험을 안전하게 관리할 수 있을 때까지 배포를 연기한다.",
+      "B. 모델이 훈련된 데이터를 개선한다.",
+      "C. 예외 승인을 위해 이사회 승인을 받는다.",
+      "D. 위험 허용 수준이 적절한지 확인하기 위해 다시 검토한다."
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 179,
+    "eng_q": "Which of the following BEST demonstrates effective coordination to ensure comprehensive oversight of an AI system deployed across multiple jurisdictions?",
+    "eng_choices": [
+      "A. Focusing oversight activities on technical anomaly detection metrics",
+      "B. Establishing joint oversight plans and communication channels between agencies",
+      "C. Centralizing responsibility under a single supervisory authority",
+      "D. Relying on automated processes for anomaly detection and documentation"
+    ],
+    "kor_q": "다음 중 여러 관할 구역(multiple jurisdictions)에 배포된 AI 시스템에 대한 포괄적인 감독을 보장하기 위한 가장 효과적인 조정(coordination)을 보여주는 것은 무엇입니까?",
+    "kor_choices": [
+      "A. 기술적 이상 징후 탐지 지표에 감독 활동을 집중하는 것",
+      "B. 기관 간 공동 감독 계획 및 통신 채널을 구축하는 것",
+      "C. 단일 감독 당국 하에 책임을 중앙 집중화하는 것",
+      "D. 이상 징후 탐지 및 문서화를 위해 자동화된 프로세스에 의존하는 것"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 180,
+    "eng_q": "Which of the following presents the GREATEST risk when an organization deploys a machine learning model in a public cloud environment for real-time predictions?",
+    "eng_choices": [
+      "A. Cloud provider employees have limited AI skills",
+      "B. AI model audit trails have not been comprehensively documented",
+      "C. The service level agreement (SLA) does not include network latency and inference guarantees",
+      "D. The cloud provider has not adopted an ethical AI governance framework"
+    ],
+    "kor_q": "다음 중 조직이 실시간 예측을 위해 공용 클라우드 환경에 머신러닝 모델을 배포할 때 가장 큰 위험을 초래하는 것은 무엇입니까?",
+    "kor_choices": [
+      "A. 클라우드 공급업체 직원이 AI 기술이 제한적임",
+      "B. AI 모델 감사 추적이 포괄적으로 문서화되지 않았음",
+      "C. 서비스 수준 계약(SLA)에 네트워크 지연 시간(latency) 및 추론(inference) 보장이 포함되지 않음",
+      "D. 클라우드 공급업체가 윤리적 AI 거버넌스 프레임워크를 채택하지 않았음"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 181,
+    "eng_q": "An AI audit reveals that a loan approval model has a significantly higher rejection rate for a specific demographic group. What should be management's PRIMARY response?",
+    "eng_choices": [
+      "A. Accept the audit findings as within risk tolerance.",
+      "B. Determine if audit sampling is sufficient.",
+      "C. Conduct comprehensive bias analysis.",
+      "D. Synthesize more data of the affected demographic group."
+    ],
+    "kor_q": "AI 감사 결과, 대출 승인 모델이 특정 인구통계 그룹에 대해 현저히 높은 거부율을 보인다는 사실이 밝혀졌습니다. 경영진의 주된 대응은 무엇이어야 합니까?",
+    "kor_choices": [
+      "A. 감사 결과가 위험 허용 범위 내에 있다고 수용하는 것.",
+      "B. 감사 표본 추출이 충분한지 결정하는 것.",
+      "C. 포괄적인 편향성 분석을 수행하는 것.",
+      "D. 영향을 받는 인구통계 그룹의 데이터를 합성(synthesize)하여 증가시키는 것."
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 182,
+    "eng_q": "Which of the following is the BEST way to support the development and design of high-risk AI systems?",
+    "eng_choices": [
+      "A. Regularly back up the AI system's data to a secure, offsite location.",
+      "B. Conduct regular training sessions for users on data privacy.",
+      "C. Ensure the availability of trustworthy data sets.",
+      "D. Implement multi-factor authentication (MFA) for all users accessing the AI system."
+    ],
+    "kor_q": "다음 중 고위험 AI 시스템의 개발 및 설계를 지원하는 가장 좋은 방법은 무엇인가?",
+    "kor_choices": [
+      "A. AI 시스템의 데이터를 보안된 오프사이트 위치에 정기적으로 백업하는 것.",
+      "B. 데이터 프라이버시에 대해 사용자를 대상으로 정기적인 교육 세션을 실시하는 것.",
+      "C. 신뢰할 수 있는 데이터 세트(trustworthy data sets)의 가용성을 보장하는 것.",
+      "D. AI 시스템에 접근하는 모든 사용자에 대해 다중 요소 인증(MFA)을 구현하는 것."
+    ],
+    "answer": "C"
+  }
+];
+        let currentQuestions = [];
+        let userAnswers = {};
+        let currentLanguage = 'eng';
+        let isGraded = false;
+        let wrongQuestionIds = [];
+
+        function startExam(questionIds = null) {
+            if (questionIds) {
+                currentQuestions = questionsData.filter(q => questionIds.includes(q.id));
+            } else {
+                currentQuestions = [...questionsData];
+            }
+            
+            userAnswers = {};
+            isGraded = false;
+            wrongQuestionIds = [];
+            
+            document.getElementById('totalQuestions').textContent = currentQuestions.length;
+            document.getElementById('answeredCount').textContent = '0';
+            document.getElementById('currentQuestion').textContent = currentQuestions.length > 0 ? '1' : '-';
+            
+            renderQuestions();
+            document.getElementById('actionButtons').style.display = 'flex';
+        }
+
+        function renderQuestions() {
+            const content = document.getElementById('content');
+            content.innerHTML = '';
+            
+            currentQuestions.forEach((q, index) => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.id = `question-${q.id}`;
+                
+                const statusClass = isGraded ? 
+                    (userAnswers[q.id] === q.answer ? 'correct' : 
+                     userAnswers[q.id] ? 'wrong' : '') : 
+                    (userAnswers[q.id] ? 'answered' : '');
+                
+                card.className += ' ' + statusClass;
+                
+                const statusIcon = isGraded ? 
+                    (userAnswers[q.id] === q.answer ? '✅' : 
+                     userAnswers[q.id] ? '❌' : '⚠️') : 
+                    (userAnswers[q.id] ? '✓' : '');
+                
+                card.innerHTML = `
+                    <div class="question-header">
+                        <div class="question-number">Question ${q.id}</div>
+                        <div class="question-status">${statusIcon}</div>
+                    </div>
+                    <div class="lang-toggle">
+                        <button class="lang-btn ${currentLanguage === 'eng' ? 'active' : ''}" 
+                                onclick="switchLanguage('eng', ${q.id})">English</button>
+                        <button class="lang-btn ${currentLanguage === 'kor' ? 'active' : ''}" 
+                                onclick="switchLanguage('kor', ${q.id})">한국어</button>
+                    </div>
+                    <div class="question-text" id="qtext-${q.id}">
+                        ${currentLanguage === 'eng' ? q.eng_q : (q.kor_q || q.eng_q)}
+                    </div>
+                    <div class="choices" id="choices-${q.id}">
+                        ${renderChoices(q, index)}
+                    </div>
+                `;
+                
+                content.appendChild(card);
+            });
+            
+            updateProgress();
+        }
+
+        function renderChoices(q, index) {
+            const choices = currentLanguage === 'eng' ? q.eng_choices : 
+                           (q.kor_choices.length > 0 ? q.kor_choices : q.eng_choices);
+            
+            return choices.map((choice, i) => {
+                const letter = ['A', 'B', 'C', 'D'][i];
+                const isSelected = userAnswers[q.id] === letter;
+                const isCorrect = isGraded && letter === q.answer;
+                const isWrong = isGraded && isSelected && letter !== q.answer;
+                
+                let btnClass = 'choice-btn';
+                if (isGraded) {
+                    btnClass += ' disabled';
+                    if (isCorrect) btnClass += ' correct';
+                    if (isWrong) btnClass += ' wrong';
+                } else if (isSelected) {
+                    btnClass += ' selected';
+                }
+                
+                return `<button class="${btnClass}" 
+                        onclick="selectAnswer(${q.id}, '${letter}')"
+                        ${isGraded ? 'disabled' : ''}>
+                    ${choice}
+                </button>`;
+            }).join('');
+        }
+
+        function selectAnswer(questionId, answer) {
+            if (isGraded) return;
+            
+            userAnswers[questionId] = answer;
+            updateProgress();
+            
+            const card = document.getElementById(`question-${questionId}`);
+            card.className = 'question-card answered';
+            
+            const question = currentQuestions.find(q => q.id === questionId);
+            const choicesDiv = document.getElementById(`choices-${questionId}`);
+            choicesDiv.innerHTML = renderChoices(question, currentQuestions.indexOf(question));
+        }
+
+        function switchLanguage(lang, questionId) {
+            currentLanguage = lang;
+            
+            const question = questionsData.find(q => q.id === questionId);
+            const qtext = document.getElementById(`qtext-${questionId}`);
+            qtext.textContent = lang === 'eng' ? question.eng_q : (question.kor_q || question.eng_q);
+            
+            const choicesDiv = document.getElementById(`choices-${questionId}`);
+            choicesDiv.innerHTML = renderChoices(question, currentQuestions.indexOf(question));
+            
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        function updateProgress() {
+            const answered = Object.keys(userAnswers).length;
+            const total = currentQuestions.length;
+            const percentage = (answered / total) * 100;
+            
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('answeredCount').textContent = answered;
+        }
+
+        function submitExam() {
+            if (Object.keys(userAnswers).length === 0) {
+                alert('최소 한 문제 이상 답변해주세요!');
+                return;
+            }
+            
+            if (!confirm(`${Object.keys(userAnswers).length}개 문제에 답변하셨습니다.\n채점하시겠습니까?`)) {
+                return;
+            }
+            
+            isGraded = true;
+            wrongQuestionIds = [];
+            
+            let correct = 0;
+            let wrong = 0;
+            let skipped = 0;
+            
+            currentQuestions.forEach(q => {
+                if (userAnswers[q.id] === q.answer) {
+                    correct++;
+                } else if (userAnswers[q.id]) {
+                    wrong++;
+                    wrongQuestionIds.push(q.id);
+                } else {
+                    skipped++;
+                }
+            });
+            
+            const score = ((correct / currentQuestions.length) * 100).toFixed(1);
+            
+            document.getElementById('resultScore').textContent = score + '%';
+            document.getElementById('correctCount').textContent = correct;
+            document.getElementById('wrongCount').textContent = wrong;
+            document.getElementById('skippedCount').textContent = skipped;
+            document.getElementById('resultModal').classList.add('show');
+            
+            renderQuestions();
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function retryWrongAnswers() {
+            if (wrongQuestionIds.length === 0) {
+                alert('틀린 문제가 없습니다! 🎉');
+                return;
+            }
+            
+            closeResultModal();
+            startExam(wrongQuestionIds);
+            alert(`${wrongQuestionIds.length}개의 틀린 문제를 다시 풀어보세요!`);
+        }
+
+        function closeResultModal() {
+            document.getElementById('resultModal').classList.remove('show');
+        }
+
+        function resetExam() {
+            if (!confirm('처음부터 다시 시작하시겠습니까?')) {
+                return;
+            }
+            
+            window.location.reload();
+        }
+    </script>
+</body>
+</html>
